@@ -189,40 +189,47 @@ type ProductDetailResp struct {
 		IsSpecial              bool        `json:"isSpecial"`
 	} `json:"activityInfo"`
 	Skus []struct {
-		SubsidyPrice         float64       `json:"subsidyPrice"`
-		VipPrice             float64       `json:"vipPrice"`
-		SkuId                string        `json:"skuId"`
-		StockStatus          int           `json:"stockStatus"`
-		EffectivePeriod      interface{}   `json:"effectivePeriod"`
-		Attr                 interface{}   `json:"attr"`
-		InActivity           int           `json:"inActivity"`
-		ActivityPrice        float64       `json:"activityPrice"`
-		SubsidyExchangePrice int           `json:"subsidyExchangePrice"`
-		VipExchangePrice     int           `json:"vipExchangePrice"`
-		CustomLimitedDesc    interface{}   `json:"customLimitedDesc"`
-		Default              bool          `json:"default"`
-		Id                   string        `json:"id"`
-		Properties           []interface{} `json:"properties"`
-		Stock                int           `json:"stock"`
-		StockDesc            string        `json:"stockDesc"`
-		Price                float64       `json:"price"`
-		Type                 int           `json:"type"`
-		Original             int           `json:"original"`
-		PreSaleDesc          string        `json:"preSaleDesc"`
-		LimitedNumber        int           `json:"limitedNumber"`
-		DeliveryType         int           `json:"deliveryType"`
-		InstalmentsInfo      interface{}   `json:"instalmentsInfo"`
-		InstalmentsList      interface{}   `json:"instalmentsList"`
-		JoinPlatformDiscount bool          `json:"joinPlatformDiscount"`
-		Earnest              int           `json:"earnest"`
-		EarnestPromotions    int           `json:"earnestPromotions"`
-		IsDefault            bool          `json:"isDefault"`
-		RebateAmount         int           `json:"rebateAmount"`
-		ExchangePrice        int           `json:"exchangePrice"`
-		Pic                  interface{}   `json:"pic"`
-		OriginalPic          interface{}   `json:"originalPic"`
-		LimitNum             int           `json:"limitNum"`
-		IsPreSale            bool          `json:"isPreSale"`
+		SubsidyPrice         float64     `json:"subsidyPrice"`
+		VipPrice             float64     `json:"vipPrice"`
+		SkuId                string      `json:"skuId"`
+		StockStatus          int         `json:"stockStatus"`
+		EffectivePeriod      interface{} `json:"effectivePeriod"`
+		Attr                 interface{} `json:"attr"`
+		InActivity           int         `json:"inActivity"`
+		ActivityPrice        float64     `json:"activityPrice"`
+		SubsidyExchangePrice int         `json:"subsidyExchangePrice"`
+		VipExchangePrice     int         `json:"vipExchangePrice"`
+		CustomLimitedDesc    interface{} `json:"customLimitedDesc"`
+		Default              bool        `json:"default"`
+		Id                   string      `json:"id"`
+		Properties           []struct {
+			Key         string      `json:"key"`
+			Value       string      `json:"value"`
+			Pic         interface{} `json:"pic"`
+			OriginalPic string      `json:"originalPic"`
+			Type        int         `json:"type"`
+			IsRecommend bool        `json:"isRecommend"`
+		} `json:"properties"`
+		Stock                int         `json:"stock"`
+		StockDesc            string      `json:"stockDesc"`
+		Price                float64     `json:"price"`
+		Type                 int         `json:"type"`
+		Original             int         `json:"original"`
+		PreSaleDesc          string      `json:"preSaleDesc"`
+		LimitedNumber        int         `json:"limitedNumber"`
+		DeliveryType         int         `json:"deliveryType"`
+		InstalmentsInfo      interface{} `json:"instalmentsInfo"`
+		InstalmentsList      interface{} `json:"instalmentsList"`
+		JoinPlatformDiscount bool        `json:"joinPlatformDiscount"`
+		Earnest              int         `json:"earnest"`
+		EarnestPromotions    int         `json:"earnestPromotions"`
+		IsDefault            bool        `json:"isDefault"`
+		RebateAmount         int         `json:"rebateAmount"`
+		ExchangePrice        int         `json:"exchangePrice"`
+		Pic                  interface{} `json:"pic"`
+		OriginalPic          interface{} `json:"originalPic"`
+		LimitNum             int         `json:"limitNum"`
+		IsPreSale            bool        `json:"isPreSale"`
 	} `json:"skus"`
 	GroupInfo                  interface{} `json:"groupInfo"`
 	RootUserId                 int         `json:"rootUserId"`
