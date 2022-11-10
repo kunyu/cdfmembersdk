@@ -1,9 +1,11 @@
 package cdfmembersdk
 
 import (
+	"encoding/json"
 	"fmt"
 	"github.com/go-resty/resty/v2"
 	"github.com/google/uuid"
+	"github.com/sirupsen/logrus"
 	"time"
 )
 
@@ -22,7 +24,25 @@ type SdkConf struct {
 
 func NewSdk(cfg *SdkConf) *Sdk {
 	client := resty.New().SetContentLength(true).
-		SetBaseURL(baseUrl).SetDebug(cfg.Debug)
+		SetBaseURL(baseUrl).SetDebug(cfg.Debug).
+		OnAfterResponse(func(client *resty.Client, response *resty.Response) error {
+			reqLogger := logrus.Fields{
+				"url":      response.Request.URL,
+				"duration": response.Time().Seconds(),
+				"method":   response.Request.Method,
+				"status":   response.StatusCode(),
+			}
+			if response.Request.Method == "POST" {
+				reqBody, _ := json.Marshal(response.Request.Body)
+				reqLogger["requestBody"] = string(reqBody)
+			}
+
+			//reqLogger["requestHeaders"] = response.Request.Header
+			//reqLogger["responseHeaders"] = response.Header()
+
+			logrus.WithFields(reqLogger).Info()
+			return nil
+		})
 
 	if cfg.Proxy != "" {
 		client.SetProxy(cfg.Proxy)
@@ -52,16 +72,16 @@ func makeHeaders() map[string]string {
 
 	headers := map[string]string{
 		//"nonce":          nonce,
+		"host":            "m.cdfmembers.com",
 		"accept":          "application/json, text/plain, */*",
 		"accept-encoding": "gzip, deflate, br",
 		"accept-language": "zh-CN,zh;q=0.9",
-		"accept-version":  "1.0.0",
+		"accept-version":  "3.0.0",
 		"app-key":         appKey,
 		"app-version":     appVersion,
 		"cookieid":        deviceId,
 		"deviceid":        deviceId,
 		"origin":          "https://m.cdfmembers.com",
-		"referer":         "https://m.cdfmembers.com/",
 		"timestamp":       fmt.Sprintf("%d", time.Now().UnixMilli()),
 		"user-agent":      "Mozilla/5.0 (iPhone; CPU iPhone OS 13_2_3 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/13.0.3 Mobile/15E148 Safari/604.1",
 		"ymt-pars":        ymt,

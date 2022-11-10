@@ -6,8 +6,8 @@ import (
 )
 
 var cfg = &SdkConf{
-	Proxy: "",
-	Debug: true,
+	//Proxy: "",
+	//Debug: true,
 }
 
 func TestSdk_ProductDetail(t *testing.T) {
@@ -34,7 +34,7 @@ func TestSdk_CategoryList(t *testing.T) {
 	sdk := NewSdk(cfg)
 
 	res, err := sdk.CategoryList()
-	log.Printf("%+v %+v", res, err)
+	log.Printf("%d %s %+v", res.List[0].CategoryId, res.List[0].CategoryName, err)
 }
 
 func TestSdk_SearchCategory(t *testing.T) {
@@ -43,9 +43,9 @@ func TestSdk_SearchCategory(t *testing.T) {
 	res, err := sdk.SearchCategory(SearchCategoryReq{
 		PageIndex:              1,
 		RefreshProduct:         true,
-		CustomFirstCategoryId:  7051,
-		CustomSecondCategoryId: 7052,
-		CustomThirdCategoryId:  7110,
+		CustomFirstCategoryId:  3001,
+		CustomSecondCategoryId: 3042,
+		CustomThirdCategoryId:  3144,
 		PartId:                 "72091",
 	})
 
