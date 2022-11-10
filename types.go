@@ -89,7 +89,7 @@ type SearchResp struct {
 type CategoryListResp struct {
 	baseResp
 	List []struct {
-		CategoryId   *int   `json:"categoryId"`
+		CategoryId   int    `json:"categoryId"`
 		CategoryName string `json:"categoryName"`
 		IsBrand      int    `json:"isBrand"`
 		PartId       int    `json:"partId,omitempty"`
