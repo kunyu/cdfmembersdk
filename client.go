@@ -56,13 +56,13 @@ type Sdk struct {
 	client *resty.Client
 }
 
-func (s *Sdk) Post(uri string, params interface{}, resp interface{}) error {
-	_, err := s.client.R().SetHeaders(makeHeaders()).
+func (s *Sdk) Post(uri string, params interface{}, resp interface{}, version string) error {
+	_, err := s.client.R().SetHeaders(makeHeaders(version)).
 		SetBody(params).SetResult(resp).Post(uri)
 	return err
 }
 
-func makeHeaders() map[string]string {
+func makeHeaders(version string) map[string]string {
 	requestId, _ := uuid.NewUUID()
 
 	//nonce := fmt.Sprintf("%x", md5.Sum([]byte(time.Now().Format(time.RFC3339))))
@@ -76,7 +76,7 @@ func makeHeaders() map[string]string {
 		"accept":          "application/json, text/plain, */*",
 		"accept-encoding": "gzip, deflate, br",
 		"accept-language": "zh-CN,zh;q=0.9",
-		"accept-version":  "3.0.0",
+		"accept-version":  version,
 		"app-key":         appKey,
 		"app-version":     appVersion,
 		"cookieid":        deviceId,
@@ -89,8 +89,9 @@ func makeHeaders() map[string]string {
 	return headers
 }
 
-func (s *Sdk) Get(uri string, params map[string]string, resp interface{}) error {
-	_, err := s.client.R().SetHeaders(makeHeaders()).SetQueryParams(params).SetResult(resp).Get(uri)
+func (s *Sdk) Get(uri string, params map[string]string, resp interface{}, version string) error {
+	_, err := s.client.R().SetHeaders(makeHeaders(version)).
+		SetQueryParams(params).SetResult(resp).Get(uri)
 	return err
 }
 
@@ -103,7 +104,7 @@ func (s *Sdk) ProductDetail(productId string) (*ProductDetailResp, error) {
 
 	resp := &ProductDetailResp{}
 
-	err := s.Get("/prod/sqdetail", req, resp)
+	err := s.Get("/prod/sqdetail", req, resp, "1.0.0")
 
 	if resp.Status != 0 {
 		return nil, fmt.Errorf("fail:%s", resp.Msg)
@@ -118,7 +119,7 @@ func (s *Sdk) ProductDesc(productId string) (*ProductDescResp, error) {
 
 	resp := &ProductDescResp{}
 
-	err := s.Get("/prod/sqproductdescextra", req, resp)
+	err := s.Get("/prod/sqproductdescextra", req, resp, "1.0.0")
 
 	if resp.Status != 0 {
 		return nil, fmt.Errorf("fail:%s", resp.Msg)
@@ -134,7 +135,7 @@ func (s *Sdk) ProductExtra(productId string, brandId string) (*ProductExtraResp,
 
 	resp := &ProductExtraResp{}
 
-	err := s.Get("/prodextra/sqextrainfo", req, resp)
+	err := s.Get("/prodextra/sqextrainfo", req, resp, "1.0.0")
 
 	if resp.Status != 0 {
 		return nil, fmt.Errorf("fail:%s", resp.Msg)
@@ -149,7 +150,7 @@ func (s *Sdk) CategoryList() (*CategoryListResp, error) {
 
 	resp := &CategoryListResp{}
 
-	err := s.Get("/prod/shopcategorylist", req, resp)
+	err := s.Get("/prod/shopcategorylist", req, resp, "3.0.0")
 
 	if resp.Status != 0 {
 		return nil, fmt.Errorf("fail:%s", resp.Msg)
@@ -160,7 +161,7 @@ func (s *Sdk) CategoryList() (*CategoryListResp, error) {
 func (s *Sdk) SearchCategory(req SearchCategoryReq) (*SearchResp, error) {
 	resp := &SearchResp{}
 
-	err := s.Post("/nodesearch/sqsearch", req, resp)
+	err := s.Post("/nodesearch/sqsearch", req, resp, "1.0.0")
 
 	if resp.Status != 0 {
 		return nil, fmt.Errorf("fail:%s", resp.Msg)

@@ -7,7 +7,7 @@ import (
 
 var cfg = &SdkConf{
 	//Proxy: "",
-	//Debug: true,
+	Debug: true,
 }
 
 func TestSdk_ProductDetail(t *testing.T) {
@@ -43,9 +43,9 @@ func TestSdk_SearchCategory(t *testing.T) {
 	res, err := sdk.SearchCategory(SearchCategoryReq{
 		PageIndex:              1,
 		RefreshProduct:         true,
-		CustomFirstCategoryId:  3001,
-		CustomSecondCategoryId: 3042,
-		CustomThirdCategoryId:  3144,
+		CustomFirstCategoryId:  4455,
+		CustomSecondCategoryId: 4456,
+		CustomThirdCategoryId:  4457,
 		PartId:                 "72091",
 	})
 
