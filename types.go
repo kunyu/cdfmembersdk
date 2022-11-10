@@ -203,12 +203,12 @@ type ProductDetailResp struct {
 		Default              bool        `json:"default"`
 		Id                   string      `json:"id"`
 		Properties           []struct {
-			Key         string      `json:"key"`
-			Value       string      `json:"value"`
-			Pic         interface{} `json:"pic"`
-			OriginalPic string      `json:"originalPic"`
-			Type        int         `json:"type"`
-			IsRecommend bool        `json:"isRecommend"`
+			Key         string `json:"key"`
+			Value       string `json:"value"`
+			Pic         string `json:"pic"`
+			OriginalPic string `json:"originalPic"`
+			Type        int    `json:"type"`
+			IsRecommend bool   `json:"isRecommend"`
 		} `json:"properties"`
 		Stock                int         `json:"stock"`
 		StockDesc            string      `json:"stockDesc"`
