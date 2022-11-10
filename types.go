@@ -34,16 +34,16 @@ type SearchResp struct {
 		ActivityStatus     int           `json:"activityStatus"`
 		DiscountInfo       string        `json:"discountInfo,omitempty"`
 		PromotionInfo      interface{}   `json:"promotionInfo"`
-		Discount           *float64      `json:"discount"`
+		Discount           float64       `json:"discount"`
 		ActivityDiscount   interface{}   `json:"activityDiscount"`
 		FlashDiscountType  *int          `json:"flashDiscountType"`
 		PriceType          int           `json:"priceType"`
-		Price              int           `json:"price"`
-		VipPrice           *int          `json:"vipPrice"`
+		Price              float64       `json:"price"`
+		VipPrice           float64       `json:"vipPrice"`
 		MemberLevel        interface{}   `json:"memberLevel"`
 		MemberLevelPic     interface{}   `json:"memberLevelPic"`
 		MemberGrade        interface{}   `json:"memberGrade"`
-		OriginalPrice      int           `json:"originalPrice"`
+		OriginalPrice      float64       `json:"originalPrice"`
 		DesignConfig       interface{}   `json:"designConfig"`
 		Stock              int           `json:"stock"`
 		ShowSaleOut        bool          `json:"showSaleOut"`
@@ -154,9 +154,9 @@ type CategoryListResp struct {
 type ProductDetailResp struct {
 	baseResp
 	ActivityInfo struct {
-		Price                  []int       `json:"price"`
+		Price                  []float64   `json:"price"`
 		FlashDiscountType      int         `json:"flashDiscountType"`
-		Discount               []int       `json:"discount"`
+		Discount               []float64   `json:"discount"`
 		CouponUseType          int         `json:"couponUseType"`
 		PromotionUseType       int         `json:"promotionUseType"`
 		UseType                interface{} `json:"useType"`
@@ -189,14 +189,14 @@ type ProductDetailResp struct {
 		IsSpecial              bool        `json:"isSpecial"`
 	} `json:"activityInfo"`
 	Skus []struct {
-		SubsidyPrice         int           `json:"subsidyPrice"`
-		VipPrice             int           `json:"vipPrice"`
+		SubsidyPrice         float64       `json:"subsidyPrice"`
+		VipPrice             float64       `json:"vipPrice"`
 		SkuId                string        `json:"skuId"`
 		StockStatus          int           `json:"stockStatus"`
 		EffectivePeriod      interface{}   `json:"effectivePeriod"`
 		Attr                 interface{}   `json:"attr"`
 		InActivity           int           `json:"inActivity"`
-		ActivityPrice        int           `json:"activityPrice"`
+		ActivityPrice        float64       `json:"activityPrice"`
 		SubsidyExchangePrice int           `json:"subsidyExchangePrice"`
 		VipExchangePrice     int           `json:"vipExchangePrice"`
 		CustomLimitedDesc    interface{}   `json:"customLimitedDesc"`
@@ -205,7 +205,7 @@ type ProductDetailResp struct {
 		Properties           []interface{} `json:"properties"`
 		Stock                int           `json:"stock"`
 		StockDesc            string        `json:"stockDesc"`
-		Price                int           `json:"price"`
+		Price                float64       `json:"price"`
 		Type                 int           `json:"type"`
 		Original             int           `json:"original"`
 		PreSaleDesc          string        `json:"preSaleDesc"`
@@ -280,7 +280,7 @@ type ProductDetailResp struct {
 	RefundType            int         `json:"refundType"`
 	SellerId              int         `json:"sellerId"`
 	Price                 struct {
-		PriceDiscount                  interface{}   `json:"priceDiscount"`
+		PriceDiscount                  float64       `json:"priceDiscount"`
 		PriceDiscountType              int           `json:"priceDiscountType"`
 		SubsidyExchangePrice           []interface{} `json:"subsidyExchangePrice"`
 		VipExchangePrice               []interface{} `json:"vipExchangePrice"`
@@ -288,10 +288,10 @@ type ProductDetailResp struct {
 		LowestVipLevelMinExchangePrice []interface{} `json:"lowestVipLevelMinExchangePrice"`
 		VipActivityId                  int           `json:"vipActivityId"`
 		EffectActivityId               int           `json:"effectActivityId"`
-		Original                       []int         `json:"original"`
+		Original                       []float64     `json:"original"`
 		Interval                       []int         `json:"interval"`
-		SubsidyPrice                   []interface{} `json:"subsidyPrice"`
-		VipPrice                       []interface{} `json:"vipPrice"`
+		SubsidyPrice                   []float64     `json:"subsidyPrice"`
+		VipPrice                       []float64     `json:"vipPrice"`
 		Type                           int           `json:"type"`
 		Earnest                        int           `json:"earnest"`
 		EarnestPromotions              int           `json:"earnestPromotions"`
@@ -302,7 +302,7 @@ type ProductDetailResp struct {
 		OriginalSymbol                 string        `json:"originalSymbol"`
 		OriginalExchange               []int         `json:"originalExchange"`
 		OriginalForeign                bool          `json:"originalForeign"`
-		Discount                       []int         `json:"discount"`
+		Discount                       []float64     `json:"discount"`
 		Duty                           []int         `json:"duty"`
 		DutyExchange                   []int         `json:"dutyExchange"`
 		Currency                       string        `json:"currency"`
