@@ -40,7 +40,14 @@ func TestSdk_CategoryList(t *testing.T) {
 func TestSdk_SearchCategory(t *testing.T) {
 	sdk := NewSdk(cfg)
 
-	res, err := sdk.SearchCategory("4486", "4487", "4488", "72091", 1)
+	res, err := sdk.SearchCategory(SearchCategoryReq{
+		PageIndex:              1,
+		RefreshProduct:         true,
+		CustomFirstCategoryId:  7051,
+		CustomSecondCategoryId: 7052,
+		CustomThirdCategoryId:  7110,
+		PartId:                 "72091",
+	})
 
 	log.Printf("%+v %+v", res, err)
 }

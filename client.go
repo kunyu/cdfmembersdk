@@ -1,7 +1,6 @@
 package cdfmembersdk
 
 import (
-	"crypto/md5"
 	"fmt"
 	"github.com/go-resty/resty/v2"
 	"github.com/google/uuid"
@@ -9,7 +8,7 @@ import (
 )
 
 const baseUrl = "https://m.cdfmembers.com/api/"
-const deviceId = "e0fb85cb42040fb385d5db1ea81dab1b"
+const deviceId = "477b1545-31d2-3483-649a-7eec0ae8508a"
 const appKey = "h5sqBuyer_500024716"
 const merchantId = "500024716"
 const appVersion = "6.6.88"
@@ -22,7 +21,8 @@ type SdkConf struct {
 }
 
 func NewSdk(cfg *SdkConf) *Sdk {
-	client := resty.New().SetBaseURL(baseUrl).SetDebug(cfg.Debug)
+	client := resty.New().SetContentLength(true).
+		SetBaseURL(baseUrl).SetDebug(cfg.Debug)
 
 	if cfg.Proxy != "" {
 		client.SetProxy(cfg.Proxy)
@@ -36,60 +36,41 @@ type Sdk struct {
 	client *resty.Client
 }
 
-func (s *Sdk) request(uri string, requestType string, params map[string]string, resp interface{}) error {
+func (s *Sdk) Post(uri string, params interface{}, resp interface{}) error {
+	_, err := s.client.R().SetHeaders(makeHeaders()).
+		SetBody(params).SetResult(resp).Post(uri)
+	return err
+}
+
+func makeHeaders() map[string]string {
 	requestId, _ := uuid.NewUUID()
 
-	nonce := fmt.Sprintf("%x", md5.Sum([]byte(time.Now().Format(time.RFC3339))))
+	//nonce := fmt.Sprintf("%x", md5.Sum([]byte(time.Now().Format(time.RFC3339))))
 
 	ymt := "format=json&appid=%s&os=iOS&client=MacIntel&requestid=%s&idfa=616706fd-899f-4d17-93b2-11da9032aef2&imei=616706fd-899f-4d17-93b2-11da9032aef2&mchId=%s&language=zh_CN"
-
-	ymt = fmt.Sprintf(ymt, appKey, appId, requestId, merchantId)
+	ymt = fmt.Sprintf(ymt, appId, requestId, merchantId)
 
 	headers := map[string]string{
-		"nonce":          nonce,
-		"deviceid":       deviceId,
-		"app-key":        appKey,
-		"cookieid":       deviceId,
-		"accept-version": "1.0.0",
-		"timestamp":      fmt.Sprintf("%d", time.Now().UnixMicro()),
-		"app-version":    appVersion,
-		"referer":        "https://m.cdfmembers.com/",
-		"User-Agent":     "Mozilla/5.0 (iPhone; CPU iPhone OS 13_2_3 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/13.0.3 Mobile/15E148 Safari/604.1",
-		"ymt-pars":       ymt,
+		//"nonce":          nonce,
+		"accept":          "application/json, text/plain, */*",
+		"accept-encoding": "gzip, deflate, br",
+		"accept-language": "zh-CN,zh;q=0.9",
+		"accept-version":  "1.0.0",
+		"app-key":         appKey,
+		"app-version":     appVersion,
+		"cookieid":        deviceId,
+		"deviceid":        deviceId,
+		"origin":          "https://m.cdfmembers.com",
+		"referer":         "https://m.cdfmembers.com/",
+		"timestamp":       fmt.Sprintf("%d", time.Now().UnixMilli()),
+		"user-agent":      "Mozilla/5.0 (iPhone; CPU iPhone OS 13_2_3 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/13.0.3 Mobile/15E148 Safari/604.1",
+		"ymt-pars":        ymt,
 	}
+	return headers
+}
 
-	//params["app-key"] = appKey
-	//params["app-version"] = appVersion
-	//params["accept-version"] = appVersion
-	//params["nonce"] = nonce
-	//params["deviceid"] = deviceId
-	//
-	//filterParams := map[string]string{}
-	//var filterKeys []string
-	//for k, v := range params {
-	//	if v != "" {
-	//		filterParams[k] = v
-	//		filterKeys = append(filterKeys, k)
-	//	}
-	//}
-	//
-	//sort.Strings(filterKeys)
-	//signStr := ""
-	//for _, k := range filterKeys {
-	//	signStr += k + filterParams[k]
-	//}
-	//
-	//sign := fmt.Sprintf("%x", md5.Sum([]byte(secret+signStr+secret)))
-	//headers["sign"] = sign
-
-	//log.Printf("%+v", headers)
-
-	if requestType == "get" {
-		_, err := s.client.R().SetHeaders(headers).SetQueryParams(params).SetResult(resp).Get(uri)
-		return err
-	}
-
-	_, err := s.client.R().SetHeaders(headers).SetBody(params).SetResult(resp).Post(uri)
+func (s *Sdk) Get(uri string, params map[string]string, resp interface{}) error {
+	_, err := s.client.R().SetHeaders(makeHeaders()).SetQueryParams(params).SetResult(resp).Get(uri)
 	return err
 }
 
@@ -102,7 +83,7 @@ func (s *Sdk) ProductDetail(productId string) (*ProductDetailResp, error) {
 
 	resp := &ProductDetailResp{}
 
-	err := s.request("/prod/sqdetail", "get", req, resp)
+	err := s.Get("/prod/sqdetail", req, resp)
 
 	if resp.Status != 0 {
 		return nil, fmt.Errorf("fail:%s", resp.Msg)
@@ -117,7 +98,7 @@ func (s *Sdk) ProductDesc(productId string) (*ProductDescResp, error) {
 
 	resp := &ProductDescResp{}
 
-	err := s.request("/prod/sqproductdescextra", "get", req, resp)
+	err := s.Get("/prod/sqproductdescextra", req, resp)
 
 	if resp.Status != 0 {
 		return nil, fmt.Errorf("fail:%s", resp.Msg)
@@ -133,7 +114,7 @@ func (s *Sdk) ProductExtra(productId string, brandId string) (*ProductExtraResp,
 
 	resp := &ProductExtraResp{}
 
-	err := s.request("/prodextra/sqextrainfo", "get", req, resp)
+	err := s.Get("/prodextra/sqextrainfo", req, resp)
 
 	if resp.Status != 0 {
 		return nil, fmt.Errorf("fail:%s", resp.Msg)
@@ -148,7 +129,7 @@ func (s *Sdk) CategoryList() (*CategoryListResp, error) {
 
 	resp := &CategoryListResp{}
 
-	err := s.request("/prod/shopcategorylist", "get", req, resp)
+	err := s.Get("/prod/shopcategorylist", req, resp)
 
 	if resp.Status != 0 {
 		return nil, fmt.Errorf("fail:%s", resp.Msg)
@@ -156,20 +137,10 @@ func (s *Sdk) CategoryList() (*CategoryListResp, error) {
 	return resp, err
 }
 
-func (s *Sdk) SearchCategory(categoryIdLv1 string, categoryIdLv2 string, categoryIdLv3 string, partId string, page int) (*SearchResp, error) {
-	req := map[string]string{
-		"sellerId":               merchantId,
-		"customFirstCategoryId":  categoryIdLv1,
-		"customSecondCategoryId": categoryIdLv2,
-		"customThirdCategoryId":  categoryIdLv3,
-		"pageIndex":              fmt.Sprintf("%d", page),
-		"partId":                 partId,
-		"refreshProduct":         "true",
-	}
-
+func (s *Sdk) SearchCategory(req SearchCategoryReq) (*SearchResp, error) {
 	resp := &SearchResp{}
 
-	err := s.request("/nodesearch/sqsearch", "post", req, resp)
+	err := s.Post("/nodesearch/sqsearch", req, resp)
 
 	if resp.Status != 0 {
 		return nil, fmt.Errorf("fail:%s", resp.Msg)

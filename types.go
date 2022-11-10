@@ -5,6 +5,15 @@ type baseResp struct {
 	Msg    string `json:"msg"`
 }
 
+type SearchCategoryReq struct {
+	PageIndex              int    `json:"pageIndex"`
+	RefreshProduct         bool   `json:"refreshProduct"`
+	CustomFirstCategoryId  int    `json:"customFirstCategoryId"`
+	CustomSecondCategoryId int    `json:"customSecondCategoryId"`
+	CustomThirdCategoryId  int    `json:"customThirdCategoryId"`
+	PartId                 string `json:"partId"`
+}
+
 type SearchResp struct {
 	baseResp
 	Count      int `json:"count"`
