@@ -5,7 +5,7 @@ import (
 	"testing"
 )
 
-var cfg = &sdkConf{
+var cfg = &SdkConf{
 	Proxy: "",
 	Debug: true,
 }

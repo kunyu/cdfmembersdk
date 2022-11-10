@@ -16,12 +16,12 @@ const appVersion = "6.6.88"
 const secret = "Y29tLnltYXRvdS50b255"
 const appId = "71"
 
-type sdkConf struct {
+type SdkConf struct {
 	Proxy string
 	Debug bool
 }
 
-func NewSdk(cfg *sdkConf) *Sdk {
+func NewSdk(cfg *SdkConf) *Sdk {
 	client := resty.New().SetBaseURL(baseUrl).SetDebug(cfg.Debug)
 
 	if cfg.Proxy != "" {
