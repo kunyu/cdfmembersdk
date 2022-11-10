@@ -1,4 +1,4 @@
-module cdfmembersdk
+module gitlab.makingdreams101.cn/common/cdfmembersdk
 
 go 1.19
 
