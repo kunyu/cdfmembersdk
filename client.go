@@ -104,6 +104,9 @@ func (s *Sdk) ProductDetail(productId string) (*ProductDetailResp, error) {
 
 	err := s.request("/prod/sqdetail", "get", req, resp)
 
+	if resp.Status != 0 {
+		return nil, fmt.Errorf("fail:%s", resp.Msg)
+	}
 	return resp, err
 }
 
@@ -116,6 +119,9 @@ func (s *Sdk) ProductDesc(productId string) (*ProductDescResp, error) {
 
 	err := s.request("/prod/sqproductdescextra", "get", req, resp)
 
+	if resp.Status != 0 {
+		return nil, fmt.Errorf("fail:%s", resp.Msg)
+	}
 	return resp, err
 }
 
@@ -129,6 +135,9 @@ func (s *Sdk) ProductExtra(productId string, brandId string) (*ProductExtraResp,
 
 	err := s.request("/prodextra/sqextrainfo", "get", req, resp)
 
+	if resp.Status != 0 {
+		return nil, fmt.Errorf("fail:%s", resp.Msg)
+	}
 	return resp, err
 }
 
@@ -141,6 +150,9 @@ func (s *Sdk) CategoryList() (*CategoryListResp, error) {
 
 	err := s.request("/prod/shopcategorylist", "get", req, resp)
 
+	if resp.Status != 0 {
+		return nil, fmt.Errorf("fail:%s", resp.Msg)
+	}
 	return resp, err
 }
 
@@ -159,5 +171,8 @@ func (s *Sdk) SearchCategory(categoryIdLv1 string, categoryIdLv2 string, categor
 
 	err := s.request("/nodesearch/sqsearch", "post", req, resp)
 
+	if resp.Status != 0 {
+		return nil, fmt.Errorf("fail:%s", resp.Msg)
+	}
 	return resp, err
 }

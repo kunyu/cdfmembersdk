@@ -1,6 +1,12 @@
 package cdfmembersdk
 
+type baseResp struct {
+	Status int    `json:"status"`
+	Msg    string `json:"msg"`
+}
+
 type SearchResp struct {
+	baseResp
 	Count      int `json:"count"`
 	FilterList struct {
 		BrandList []struct {
@@ -81,6 +87,7 @@ type SearchResp struct {
 }
 
 type CategoryListResp struct {
+	baseResp
 	List []struct {
 		CategoryId   *int   `json:"categoryId"`
 		CategoryName string `json:"categoryName"`
@@ -145,6 +152,7 @@ type CategoryListResp struct {
 }
 
 type ProductDetailResp struct {
+	baseResp
 	ActivityInfo struct {
 		Price                  []int       `json:"price"`
 		FlashDiscountType      int         `json:"flashDiscountType"`
@@ -364,6 +372,7 @@ type ProductDetailResp struct {
 }
 
 type ProductDescResp struct {
+	baseResp
 	ModuleList []struct {
 		Title            string      `json:"title"`
 		SubTitle         interface{} `json:"subTitle"`
@@ -377,6 +386,7 @@ type ProductDescResp struct {
 }
 
 type ProductExtraResp struct {
+	baseResp
 	List []struct {
 		Id                        string      `json:"id"`
 		State                     int         `json:"state"`
