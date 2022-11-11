@@ -80,7 +80,7 @@ type SearchResp struct {
 		ThirdCategoryId    int           `json:"thirdCategoryId"`
 		BrandLogoUrl       string        `json:"brandLogoUrl"`
 		TradeIsolation     bool          `json:"tradeIsolation"`
-		MarketAmount       int           `json:"marketAmount,omitempty"`
+		MarketAmount       float64       `json:"marketAmount,omitempty"`
 	} `json:"list"`
 	SearchResult struct {
 		PageIndex         interface{} `json:"pageIndex"`
