@@ -36,7 +36,7 @@ type SearchResp struct {
 		CategoryList []int       `json:"categoryList"`
 	} `json:"selectedList"`
 	List []struct {
-		ProductId          string        `json:"productId"`
+		//ProductId          string        `json:"productId"` 部分没有这个字段
 		ActivityId         int           `json:"activityId"`
 		ActivityStock      int           `json:"activityStock"`
 		ActivityType       int           `json:"activityType"`
