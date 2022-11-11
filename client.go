@@ -1,6 +1,7 @@
 package cdfmembersdk
 
 import (
+	"crypto/tls"
 	"encoding/json"
 	"fmt"
 	"github.com/go-resty/resty/v2"
@@ -24,8 +25,14 @@ type SdkConf struct {
 }
 
 func NewSdk(cfg *SdkConf) *Sdk {
-	client := resty.New().SetContentLength(true).
-		SetBaseURL(baseUrl).SetDebug(cfg.Debug).
+	client := resty.New().
+		SetContentLength(true).
+		SetBaseURL(baseUrl).
+		SetDebug(cfg.Debug).
+		SetTimeout(5 * time.Second).
+		SetTLSClientConfig(&tls.Config{InsecureSkipVerify: true}).
+		SetRetryCount(1).
+		SetRetryWaitTime(2 * time.Second).
 		OnAfterResponse(func(client *resty.Client, response *resty.Response) error {
 			if cfg.Log {
 				reqLogger := logrus.Fields{
