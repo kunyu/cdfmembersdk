@@ -20,27 +20,28 @@ const appId = "71"
 type SdkConf struct {
 	Proxy string
 	Debug bool
+	Log   bool
 }
 
 func NewSdk(cfg *SdkConf) *Sdk {
 	client := resty.New().SetContentLength(true).
 		SetBaseURL(baseUrl).SetDebug(cfg.Debug).
 		OnAfterResponse(func(client *resty.Client, response *resty.Response) error {
-			reqLogger := logrus.Fields{
-				"url":      response.Request.URL,
-				"duration": response.Time().Seconds(),
-				"method":   response.Request.Method,
-				"status":   response.StatusCode(),
+			if cfg.Log {
+				reqLogger := logrus.Fields{
+					"url":      response.Request.URL,
+					"duration": response.Time().Seconds(),
+					"method":   response.Request.Method,
+					"status":   response.StatusCode(),
+				}
+				if response.Request.Method == "POST" {
+					reqBody, _ := json.Marshal(response.Request.Body)
+					reqLogger["requestBody"] = string(reqBody)
+				}
+				//reqLogger["requestHeaders"] = response.Request.Header
+				//reqLogger["responseHeaders"] = response.Header()
+				logrus.WithFields(reqLogger).Info()
 			}
-			if response.Request.Method == "POST" {
-				reqBody, _ := json.Marshal(response.Request.Body)
-				reqLogger["requestBody"] = string(reqBody)
-			}
-
-			//reqLogger["requestHeaders"] = response.Request.Header
-			//reqLogger["responseHeaders"] = response.Header()
-
-			logrus.WithFields(reqLogger).Info()
 			return nil
 		})
 
