@@ -42,6 +42,9 @@ func NewSdk(cfg *SdkConf) *Sdk {
 				//reqLogger["responseHeaders"] = response.Header()
 				logrus.WithFields(reqLogger).Info()
 			}
+			if response.StatusCode() != 200 {
+				return fmt.Errorf("http %d %s", response.StatusCode(), response.Status())
+			}
 			return nil
 		})
 
