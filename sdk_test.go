@@ -42,7 +42,6 @@ func TestSdk_SearchCategory(t *testing.T) {
 
 	res, err := sdk.SearchCategory(SearchCategoryReq{
 		PageIndex:              1,
-		RefreshProduct:         true,
 		CustomFirstCategoryId:  4455,
 		CustomSecondCategoryId: 4456,
 		CustomThirdCategoryId:  4457,

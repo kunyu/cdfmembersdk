@@ -6,8 +6,8 @@ type baseResp struct {
 }
 
 type SearchCategoryReq struct {
-	PageIndex              int    `json:"pageIndex"`
-	RefreshProduct         bool   `json:"refreshProduct"`
+	PageIndex int `json:"pageIndex"`
+	//RefreshProduct         bool   `json:"refreshProduct"`
 	CustomFirstCategoryId  int    `json:"customFirstCategoryId"`
 	CustomSecondCategoryId int    `json:"customSecondCategoryId"`
 	CustomThirdCategoryId  int    `json:"customThirdCategoryId"`

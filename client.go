@@ -143,8 +143,8 @@ func (s *Sdk) Get(uri string, params map[string]string, resp interface{}, versio
 	return err
 }
 
-func (s *Sdk) Post(uri string, params interface{}, resp interface{}, version string) error {
-	_, err := s.client.R().SetHeaders(makeHeaders(version, nil)).
+func (s *Sdk) Post(uri string, params map[string]string, resp interface{}, version string) error {
+	_, err := s.client.R().SetHeaders(makeHeaders(version, params)).
 		SetBody(params).SetResult(resp).Post(uri)
 	return err
 }
@@ -215,7 +215,15 @@ func (s *Sdk) CategoryList() (*CategoryListResp, error) {
 func (s *Sdk) SearchCategory(req SearchCategoryReq) (*SearchResp, error) {
 	resp := &SearchResp{}
 
-	err := s.Post("/nodesearch/sqsearch", req, resp, "1.0.0")
+	reqParams := map[string]string{}
+	reqParams["pageIndex"] = fmt.Sprintf("%d", req.PageIndex)
+	reqParams["refreshProduct"] = "true"
+	reqParams["partId"] = req.PartId
+	reqParams["customFirstCategoryId"] = fmt.Sprintf("%d", req.CustomFirstCategoryId)
+	reqParams["customSecondCategoryId"] = fmt.Sprintf("%d", req.CustomSecondCategoryId)
+	reqParams["customThirdCategoryId"] = fmt.Sprintf("%d", req.CustomThirdCategoryId)
+
+	err := s.Post("/nodesearch/sqsearch", reqParams, resp, "1.0.0")
 
 	if resp.Status != 0 {
 		return nil, fmt.Errorf("fail:%s", resp.Msg)
