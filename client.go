@@ -1,20 +1,25 @@
 package cdfmembersdk
 
 import (
+	"crypto/md5"
 	"crypto/tls"
 	"encoding/json"
 	"fmt"
 	"github.com/go-resty/resty/v2"
 	"github.com/google/uuid"
 	"github.com/sirupsen/logrus"
+	"log"
+	"sort"
 	"time"
 )
 
-const baseUrl = "https://m.cdfmembers.com/api/"
-const deviceId = "477b1545-31d2-3483-649a-7eec0ae8508a"
-const appKey = "h5sqBuyer_500024716"
+const accessToken = "D4163A6867FF99F42B321AF53E7E50081CAA8ADEA9207E4D5544E94E07F11C914C534414BE1577CAF8D006F32010160E5A093D6F186B274D"
+const baseUrl = "https://api.cdfmembers.com/sqbuyer/api/"
+const deviceId = "e0fb85cb42040fb385d5db1ea81dab1b"
+const appKey = "500024716"
 const merchantId = "500024716"
-const appVersion = "6.6.88"
+const userId = "500116448"
+const appVersion = "6.7.302"
 const secret = "Y29tLnltYXRvdS50b255"
 const appId = "71"
 
@@ -67,23 +72,20 @@ type Sdk struct {
 	client *resty.Client
 }
 
-func (s *Sdk) Post(uri string, params interface{}, resp interface{}, version string) error {
-	_, err := s.client.R().SetHeaders(makeHeaders(version)).
-		SetBody(params).SetResult(resp).Post(uri)
-	return err
-}
-
-func makeHeaders(version string) map[string]string {
+func makeHeaders(version string, queryParams map[string]string) map[string]string {
 	requestId, _ := uuid.NewUUID()
 
-	//nonce := fmt.Sprintf("%x", md5.Sum([]byte(time.Now().Format(time.RFC3339))))
+	nonce := fmt.Sprintf("%x", md5.Sum([]byte(time.Now().Format(time.RFC3339))))
 
-	ymt := "format=json&appid=%s&os=iOS&client=MacIntel&requestid=%s&idfa=616706fd-899f-4d17-93b2-11da9032aef2&imei=616706fd-899f-4d17-93b2-11da9032aef2&mchId=%s&language=zh_CN"
-	ymt = fmt.Sprintf(ymt, appId, requestId, merchantId)
+	ymt := "format=json&appid=%s&os=iOS&userid=%s&client=MacIntel&requestid=%s&idfa=616706fd-899f-4d17-93b2-11da9032aef2&imei=616706fd-899f-4d17-93b2-11da9032aef2&mchId=%s&language=zh_CN&sid=500035150"
+	//"format=json&accesstoken=&userid=%s&network=wifi&client=mac&os=macOS%2012.6.0&machineName=MacBookPro18%2C2&
+	//requestid=b626fd6d-fa96-3995-4e80-9e3ae1d420d2&idfa=e0fb85cb42040fb385d5db1ea81dab1b&imei=e0fb85cb42040fb385d5db1ea81dab1b&
+	//language=zh_CN&yid=a9d5c58d-57c6-430c-a051-bcc641d8aac2&mchId=500024716&sid=500035150"
+	ymt = fmt.Sprintf(ymt, appId, userId, requestId, merchantId)
 
 	headers := map[string]string{
-		//"nonce":          nonce,
-		"host":            "m.cdfmembers.com",
+		"referer":         "https://servicewechat.com/wx00bed543a3e9e5f7/225/page-frame.html",
+		"nonce":           nonce,
 		"accept":          "application/json, text/plain, */*",
 		"accept-encoding": "gzip, deflate, br",
 		"accept-language": "zh-CN,zh;q=0.9",
@@ -97,12 +99,53 @@ func makeHeaders(version string) map[string]string {
 		"user-agent":      "Mozilla/5.0 (iPhone; CPU iPhone OS 13_2_3 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/13.0.3 Mobile/15E148 Safari/604.1",
 		"ymt-pars":        ymt,
 	}
+
+	if queryParams == nil {
+		queryParams = map[string]string{}
+	}
+
+	queryParams["AccessToken"] = accessToken
+	queryParams["UserId"] = userId
+	queryParams["DeviceId"] = deviceId
+
+	queryParams["app-key"] = appKey
+	queryParams["app-version"] = appVersion
+	queryParams["accept-version"] = appVersion
+	queryParams["nonce"] = nonce
+	queryParams["deviceid"] = deviceId
+
+	filterParams := map[string]string{}
+	var filterKeys []string
+	for k, v := range queryParams {
+		if v != "" {
+			filterParams[k] = v
+			filterKeys = append(filterKeys, k)
+		}
+	}
+
+	sort.Strings(filterKeys)
+	signStr := ""
+	for _, k := range filterKeys {
+		signStr += k + filterParams[k]
+	}
+
+	sign := fmt.Sprintf("%x", md5.Sum([]byte(secret+signStr+secret)))
+	headers["sign"] = sign
+
+	log.Printf("%+v", sign)
+
 	return headers
 }
 
 func (s *Sdk) Get(uri string, params map[string]string, resp interface{}, version string) error {
-	_, err := s.client.R().SetHeaders(makeHeaders(version)).
+	_, err := s.client.R().SetHeaders(makeHeaders(version, params)).
 		SetQueryParams(params).SetResult(resp).Get(uri)
+	return err
+}
+
+func (s *Sdk) Post(uri string, params interface{}, resp interface{}, version string) error {
+	_, err := s.client.R().SetHeaders(makeHeaders(version, nil)).
+		SetBody(params).SetResult(resp).Post(uri)
 	return err
 }
 
