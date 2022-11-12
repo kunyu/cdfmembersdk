@@ -65,14 +65,16 @@ func NewSdk(cfg *SdkConf) *Sdk {
 	}
 	return &Sdk{
 		client: client,
+		debug:  cfg.Debug,
 	}
 }
 
 type Sdk struct {
+	debug  bool
 	client *resty.Client
 }
 
-func makeHeaders(version string, queryParams map[string]string) map[string]string {
+func (s *Sdk) makeHeaders(version string, queryParams map[string]string) map[string]string {
 	requestId, _ := uuid.NewUUID()
 
 	nonce := fmt.Sprintf("%x", md5.Sum([]byte(time.Now().Format(time.RFC3339))))
@@ -132,19 +134,22 @@ func makeHeaders(version string, queryParams map[string]string) map[string]strin
 	sign := fmt.Sprintf("%x", md5.Sum([]byte(secret+signStr+secret)))
 	headers["sign"] = sign
 
-	log.Printf("%+v", sign)
+	if s.debug {
+		log.Printf("sign params:%+v", queryParams)
+		log.Printf("sign:%s", sign)
+	}
 
 	return headers
 }
 
 func (s *Sdk) Get(uri string, params map[string]string, resp interface{}, version string) error {
-	_, err := s.client.R().SetHeaders(makeHeaders(version, params)).
+	_, err := s.client.R().SetHeaders(s.makeHeaders(version, params)).
 		SetQueryParams(params).SetResult(resp).Get(uri)
 	return err
 }
 
 func (s *Sdk) Post(uri string, params map[string]string, resp interface{}, version string) error {
-	_, err := s.client.R().SetHeaders(makeHeaders(version, params)).
+	_, err := s.client.R().SetHeaders(s.makeHeaders(version, params)).
 		SetBody(params).SetResult(resp).Post(uri)
 	return err
 }
