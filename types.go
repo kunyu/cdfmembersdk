@@ -473,3 +473,114 @@ type ProductExtraResp struct {
 		List       []interface{} `json:"list"`
 	} `json:"evaluations"`
 }
+
+type PromotionInfoResp struct {
+	Id            int    `json:"id"`
+	Tag           int    `json:"tag"`
+	Title         string `json:"title"`
+	RuleDesc      string `json:"ruleDesc"`
+	BeginTime     int64  `json:"beginTime"`
+	EndTime       int64  `json:"endTime"`
+	BeginTimeDesc string `json:"beginTimeDesc"`
+	EndTimeDesc   string `json:"endTimeDesc"`
+	Symbol        string `json:"symbol"`
+	BannerUrl     string `json:"bannerUrl"`
+	BgColor       string `json:"bgColor"`
+	TitleColor    string `json:"titleColor"`
+	Timestamp     int    `json:"timestamp"`
+	TimeLabel     string `json:"timeLabel"`
+	PromotionName string `json:"promotionName"`
+	State         int    `json:"state"`
+	ProductList   []struct {
+		ProductId        string  `json:"productId"`
+		ActivityType     int     `json:"activityType"`
+		DiscountInfo     string  `json:"discountInfo"`
+		Discount         float64 `json:"discount"`
+		PriceType        int     `json:"priceType"`
+		Price            int     `json:"price"`
+		OriginalPrice    int     `json:"originalPrice"`
+		Stock            int     `json:"stock"`
+		ShowSaleOut      bool    `json:"showSaleOut"`
+		Symbol           string  `json:"symbol"`
+		CatalogCount     int     `json:"catalogCount"`
+		Id               string  `json:"id"`
+		Name             string  `json:"name"`
+		Pic              string  `json:"pic"`
+		Domestic         bool    `json:"domestic"`
+		HideBorder       bool    `json:"hideBorder"`
+		ShipperId        int     `json:"shipperId"`
+		NationType       int     `json:"nationType"`
+		TariffType       int     `json:"tariffType"`
+		ValidStart       string  `json:"validStart"`
+		DataType         int     `json:"dataType"`
+		ShowCollect      bool    `json:"showCollect"`
+		Collect          bool    `json:"collect"`
+		SpendBackCoupons bool    `json:"spendBackCoupons"`
+		BrandId          int     `json:"brandId"`
+		MasterCategoryId int     `json:"masterCategoryId"`
+		CategoryId       int     `json:"categoryId"`
+		ThirdCategoryId  int     `json:"thirdCategoryId"`
+		BrandLogoUrl     string  `json:"brandLogoUrl"`
+		TradeIsolation   bool    `json:"tradeIsolation"`
+	} `json:"productList"`
+	Explain bool `json:"explain"`
+}
+
+type PromotionListResp struct {
+	Code    int    `json:"code"`
+	Message string `json:"message"`
+	Data    struct {
+		Id                   int           `json:"id"`
+		ParentMchId          interface{}   `json:"parentMchId"`
+		MasterChainShopId    int           `json:"masterChainShopId"`
+		MultiShopType        int           `json:"multiShopType"`
+		MultiShopMainId      int           `json:"multiShopMainId"`
+		Name                 string        `json:"name"`
+		Avatar               string        `json:"avatar"`
+		CountryName          string        `json:"countryName"`
+		Flag                 string        `json:"flag"`
+		ShowSellerInfo       bool          `json:"showSellerInfo"`
+		CustomerService      int           `json:"customerService"`
+		CustomerServiceId    string        `json:"customerServiceId"`
+		EeId                 interface{}   `json:"eeId"`
+		ProductCount         interface{}   `json:"productCount"`
+		UiLanguage           string        `json:"ui_language"`
+		VipCustomText        interface{}   `json:"vipCustomText"`
+		ShowVip              bool          `json:"showVip"`
+		ShowBlodCoupon       int           `json:"showBlodCoupon"`
+		BlodCouponDesc       interface{}   `json:"blodCouponDesc"`
+		BlodCouponButtonDesc interface{}   `json:"blodCouponButtonDesc"`
+		BlodCouponButtontype interface{}   `json:"blodCouponButtontype"`
+		Demotion             bool          `json:"demotion"`
+		Coupons              []interface{} `json:"coupons"`
+		ExchangeInfo         []struct {
+			Id             int    `json:"id"`
+			ConditionType  int    `json:"conditionType"`
+			DiscountCount  int    `json:"discountCount"`
+			Name           string `json:"name"`
+			Desc           string `json:"desc"`
+			ActivityType   int    `json:"activityType"`
+			ExchangeType   int    `json:"exchangeType"`
+			DefaultChecked int    `json:"defaultChecked"`
+		} `json:"exchangeInfo"`
+		SaleActivity []struct {
+			Id        int    `json:"id"`
+			Tag       int    `json:"tag"`
+			Title     string `json:"title"`
+			IsExplain bool   `json:"isExplain"`
+			BeginTime int64  `json:"beginTime"`
+			EndTime   int64  `json:"endTime"`
+			RuleDesc  string `json:"ruleDesc"`
+			State     int    `json:"state"`
+		} `json:"saleActivity"`
+		ProductFreeFreighList      []interface{} `json:"productFreeFreighList"`
+		PartnerInfo                interface{}   `json:"partnerInfo"`
+		EnvType                    int           `json:"envType"`
+		MemberAlias                interface{}   `json:"memberAlias"`
+		OpenSelfMember             bool          `json:"openSelfMember"`
+		SpendBackCouponsActivityId int           `json:"spendBackCouponsActivityId"`
+		SpendBackCouponsDesc       string        `json:"spendBackCouponsDesc"`
+		SpendBackCouponsList       []string      `json:"spendBackCouponsList"`
+	} `json:"data"`
+	Success bool `json:"success"`
+}
