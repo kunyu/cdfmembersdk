@@ -34,10 +34,10 @@ func NewSdk(cfg *SdkConf) *Sdk {
 		SetContentLength(true).
 		SetBaseURL(baseUrl).
 		SetDebug(cfg.Debug).
-		SetTimeout(5 * time.Second).
+		SetTimeout(10 * time.Second).
 		SetTLSClientConfig(&tls.Config{InsecureSkipVerify: true}).
-		SetRetryCount(1).
-		SetRetryWaitTime(2 * time.Second).
+		SetRetryCount(2).
+		SetRetryWaitTime(5 * time.Second).
 		OnAfterResponse(func(client *resty.Client, response *resty.Response) error {
 			if cfg.Log {
 				reqLogger := logrus.Fields{
