@@ -1,4 +1,4 @@
-package cdfmembersdk
+package types
 
 type baseResp struct {
 	Status int    `json:"status"`
@@ -206,8 +206,8 @@ type ProductDetailResp struct {
 		Attr                 interface{} `json:"attr"`
 		InActivity           int         `json:"inActivity"`
 		ActivityPrice        float64     `json:"activityPrice"`
-		SubsidyExchangePrice int         `json:"subsidyExchangePrice"`
-		VipExchangePrice     int         `json:"vipExchangePrice"`
+		SubsidyExchangePrice float64     `json:"subsidyExchangePrice"`
+		VipExchangePrice     float64     `json:"vipExchangePrice"`
 		CustomLimitedDesc    interface{} `json:"customLimitedDesc"`
 		Default              bool        `json:"default"`
 		Id                   string      `json:"id"`
@@ -233,8 +233,8 @@ type ProductDetailResp struct {
 		Earnest              int         `json:"earnest"`
 		EarnestPromotions    int         `json:"earnestPromotions"`
 		IsDefault            bool        `json:"isDefault"`
-		RebateAmount         int         `json:"rebateAmount"`
-		ExchangePrice        int         `json:"exchangePrice"`
+		RebateAmount         float64     `json:"rebateAmount"`
+		ExchangePrice        float64     `json:"exchangePrice"`
 		Pic                  interface{} `json:"pic"`
 		OriginalPic          interface{} `json:"originalPic"`
 		LimitNum             int         `json:"limitNum"`
@@ -312,15 +312,15 @@ type ProductDetailResp struct {
 		Earnest                        int           `json:"earnest"`
 		EarnestPromotions              int           `json:"earnestPromotions"`
 		Symbol                         string        `json:"symbol"`
-		Exchange                       []int         `json:"exchange"`
+		Exchange                       []float64     `json:"exchange"`
 		Foreign                        bool          `json:"foreign"`
 		KoreaDutyFree                  bool          `json:"koreaDutyFree"`
 		OriginalSymbol                 string        `json:"originalSymbol"`
-		OriginalExchange               []int         `json:"originalExchange"`
+		OriginalExchange               []float64     `json:"originalExchange"`
 		OriginalForeign                bool          `json:"originalForeign"`
 		Discount                       []float64     `json:"discount"`
-		Duty                           []int         `json:"duty"`
-		DutyExchange                   []int         `json:"dutyExchange"`
+		Duty                           []float64     `json:"duty"`
+		DutyExchange                   []float64     `json:"dutyExchange"`
 		Currency                       string        `json:"currency"`
 		DutyFreeDesc                   string        `json:"dutyFreeDesc"`
 	} `json:"price"`

@@ -1,4 +1,4 @@
-package cdfmembersdk
+package macau
 
 import (
 	"crypto/md5"
@@ -24,16 +24,7 @@ type ClientConf struct {
 	AppId       string
 }
 
-// const accessToken = "D4163A6867FF99F42B321AF53E7E50081CAA8ADEA9207E4D5544E94E07F11C914C534414BE1577CAF8D006F32010160E5A093D6F186B274D"
 const baseUrl = "https://api.cdfmembers.com/sqbuyer/api/"
-
-//const deviceId = "e0fb85cb42040fb385d5db1ea81dab1b"
-//const appKey = "500024716"
-//const merchantId = "500024716"
-//const userId = "500116448"
-//const appVersion = "6.7.302"
-//const secret = "Y29tLnltYXRvdS50b255"
-//const appId = "71"
 
 type SdkConf struct {
 	Proxy      string
@@ -75,6 +66,18 @@ func NewSdk(cfg *SdkConf) *Sdk {
 
 	if cfg.Proxy != "" {
 		client.SetProxy(cfg.Proxy)
+	}
+	if cfg.ClientConf == nil {
+		cfg.ClientConf = &ClientConf{
+			AccessToken: "D4163A6867FF99F42B321AF53E7E50081CAA8ADEA9207E4D5544E94E07F11C914C534414BE1577CAF8D006F32010160E5A093D6F186B274D",
+			DeviceId:    "c1ac51aaec6fd808bb87810bc89f5647",
+			AppKey:      "600667208",
+			MerchantId:  "600667208",
+			UserId:      "500116448",
+			AppVersion:  "6.7.396",
+			Secret:      "Y29tLnltYXRvdS50b255",
+			AppId:       "71",
+		}
 	}
 	return &Sdk{
 		client: client,

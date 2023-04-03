@@ -1,6 +1,7 @@
-package cdfmembersdk
+package qianhai
 
 import (
+	"gitlab.makingdreams101.cn/common/cdfmembersdk/types"
 	"log"
 	"testing"
 )
@@ -8,16 +9,6 @@ import (
 var cfg = &SdkConf{
 	//Proxy: "",
 	Debug: true,
-	ClientConf: &ClientConf{
-		AccessToken: "D4163A6867FF99F42B321AF53E7E50081CAA8ADEA9207E4D5544E94E07F11C914C534414BE1577CAF8D006F32010160E5A093D6F186B274D",
-		DeviceId:    "e0fb85cb42040fb385d5db1ea81dab1b",
-		AppKey:      "500024716",
-		MerchantId:  "500024716",
-		UserId:      "500116448",
-		AppVersion:  "6.7.302",
-		Secret:      "Y29tLnltYXRvdS50b255",
-		AppId:       "71",
-	},
 }
 
 func TestSdk_ProductDetail(t *testing.T) {
@@ -64,7 +55,7 @@ func TestSdk_CategoryList(t *testing.T) {
 func TestSdk_SearchCategory(t *testing.T) {
 	sdk := NewSdk(cfg)
 
-	res, err := sdk.SearchCategory(SearchCategoryReq{
+	res, err := sdk.SearchCategory(types.SearchCategoryReq{
 		PageIndex:              1,
 		CustomFirstCategoryId:  4455,
 		CustomSecondCategoryId: 4456,

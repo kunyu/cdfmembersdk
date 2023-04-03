@@ -1,15 +1,18 @@
-package cdfmembersdk
+package qianhai
 
-import "fmt"
+import (
+	"fmt"
+	"gitlab.makingdreams101.cn/common/cdfmembersdk/types"
+)
 
-func (s *Sdk) ProductDetail(productId string) (*ProductDetailResp, error) {
+func (s *Sdk) ProductDetail(productId string) (*types.ProductDetailResp, error) {
 	req := map[string]string{
 		"productid":      productId,
 		"tradingspecial": "-1",
 		"shareMchId":     s.conf.ClientConf.MerchantId,
 	}
 
-	resp := &ProductDetailResp{}
+	resp := &types.ProductDetailResp{}
 
 	err := s.Get("/prod/sqdetail", req, resp, "1.0.0")
 
@@ -19,12 +22,12 @@ func (s *Sdk) ProductDetail(productId string) (*ProductDetailResp, error) {
 	return resp, err
 }
 
-func (s *Sdk) ProductDesc(productId string) (*ProductDescResp, error) {
+func (s *Sdk) ProductDesc(productId string) (*types.ProductDescResp, error) {
 	req := map[string]string{
 		"productid": productId,
 	}
 
-	resp := &ProductDescResp{}
+	resp := &types.ProductDescResp{}
 
 	err := s.Get("/prod/sqproductdescextra", req, resp, "1.0.0")
 
@@ -34,13 +37,13 @@ func (s *Sdk) ProductDesc(productId string) (*ProductDescResp, error) {
 	return resp, err
 }
 
-func (s *Sdk) ProductExtra(productId string, brandId string) (*ProductExtraResp, error) {
+func (s *Sdk) ProductExtra(productId string, brandId string) (*types.ProductExtraResp, error) {
 	req := map[string]string{
 		"productId": productId,
 		"brandId":   brandId,
 	}
 
-	resp := &ProductExtraResp{}
+	resp := &types.ProductExtraResp{}
 
 	err := s.Get("/prodextra/sqextrainfo", req, resp, "1.0.0")
 
@@ -50,21 +53,21 @@ func (s *Sdk) ProductExtra(productId string, brandId string) (*ProductExtraResp,
 	return resp, err
 }
 
-func (s *Sdk) PromotionInfo(promotionId string, page int) (*PromotionInfoResp, error) {
+func (s *Sdk) PromotionInfo(promotionId string, page int) (*types.PromotionInfoResp, error) {
 	//https://m.cdfmembers.com/api/prod/shoppromotioninfo?pageIndex=1&promotionId=97090
 	req := map[string]string{
 		"promotionId": promotionId,
 		"pageIndex":   fmt.Sprintf("%d", page),
 	}
 
-	resp := &PromotionInfoResp{}
+	resp := &types.PromotionInfoResp{}
 
 	err := s.Get("/prod/shoppromotioninfo", req, resp, "1.0.0")
 
 	return resp, err
 }
 
-func (s *Sdk) PromotionList(productId string) (*PromotionListResp, error) {
+func (s *Sdk) PromotionList(productId string) (*types.PromotionListResp, error) {
 	req := map[string]string{
 		"productId": productId,
 		"currency":  "CNY",
@@ -82,7 +85,7 @@ func (s *Sdk) PromotionList(productId string) (*PromotionListResp, error) {
 		//"tradingSpecial": 0
 	}
 
-	resp := &PromotionListResp{}
+	resp := &types.PromotionListResp{}
 
 	err := s.Post("/prodpromo/getSellerInfo", req, resp, "1.0.0")
 
@@ -92,12 +95,12 @@ func (s *Sdk) PromotionList(productId string) (*PromotionListResp, error) {
 	return resp, err
 }
 
-func (s *Sdk) CategoryList() (*CategoryListResp, error) {
+func (s *Sdk) CategoryList() (*types.CategoryListResp, error) {
 	req := map[string]string{
 		"sellerId": s.conf.ClientConf.MerchantId,
 	}
 
-	resp := &CategoryListResp{}
+	resp := &types.CategoryListResp{}
 
 	err := s.Get("/prod/shopcategorylist", req, resp, "3.0.0")
 
@@ -107,8 +110,8 @@ func (s *Sdk) CategoryList() (*CategoryListResp, error) {
 	return resp, err
 }
 
-func (s *Sdk) SearchCategory(req SearchCategoryReq) (*SearchResp, error) {
-	resp := &SearchResp{}
+func (s *Sdk) SearchCategory(req types.SearchCategoryReq) (*types.SearchResp, error) {
+	resp := &types.SearchResp{}
 
 	reqParams := map[string]string{}
 	reqParams["pageIndex"] = fmt.Sprintf("%d", req.PageIndex)
