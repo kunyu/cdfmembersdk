@@ -8,7 +8,7 @@ import (
 var cfg = &SdkConf{
 	//Proxy: "",
 	Debug: true,
-	ClientConf: clientConf{
+	ClientConf: &ClientConf{
 		AccessToken: "D4163A6867FF99F42B321AF53E7E50081CAA8ADEA9207E4D5544E94E07F11C914C534414BE1577CAF8D006F32010160E5A093D6F186B274D",
 		DeviceId:    "e0fb85cb42040fb385d5db1ea81dab1b",
 		AppKey:      "500024716",

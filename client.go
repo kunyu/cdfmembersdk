@@ -13,7 +13,7 @@ import (
 	"time"
 )
 
-type clientConf struct {
+type ClientConf struct {
 	AccessToken string
 	DeviceId    string
 	AppKey      string
@@ -39,7 +39,7 @@ type SdkConf struct {
 	Proxy      string
 	Debug      bool
 	Log        bool
-	ClientConf clientConf
+	ClientConf *ClientConf
 }
 
 func NewSdk(cfg *SdkConf) *Sdk {
