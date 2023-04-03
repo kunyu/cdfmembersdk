@@ -4,6 +4,7 @@ import (
 	"fmt"
 	"github.com/spf13/cast"
 	"gitlab.makingdreams101.cn/common/cdfmembersdk/types"
+	"log"
 )
 
 func (s *Sdk) ProductDetail(productId string) (*types.ProductDetailResp, error) {
@@ -114,11 +115,14 @@ func (s *Sdk) CategoryList() (*types.CategoryListResp, error) {
 			for iLv3, lv3 := range lv2.List {
 
 				switch lv3.Link.LinkType {
-				case 5: // brand: int
-					resp.List[iLv1].List[iLv2].List[iLv3].Link.LinkValFixed = []int{cast.ToInt(resp.List[iLv1].List[iLv2].List[iLv3].Link.LinkVal)}
 				case 6: // category: []int
 					resp.List[iLv1].List[iLv2].List[iLv3].Link.LinkValFixed = cast.ToIntSlice(resp.List[iLv1].List[iLv2].List[iLv3].Link.LinkVal)
+					log.Printf("%+v", resp.List[iLv1].List[iLv2].List[iLv3].Link)
+				case 5: // brand: int
+					resp.List[iLv1].List[iLv2].List[iLv3].Link.LinkValFixed = []int{cast.ToInt(resp.List[iLv1].List[iLv2].List[iLv3].Link.LinkVal)}
+					log.Printf("%+v", resp.List[iLv1].List[iLv2].List[iLv3].Link)
 				}
+
 			}
 		}
 	}

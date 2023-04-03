@@ -8,7 +8,7 @@ import (
 
 var cfg = &SdkConf{
 	//Proxy: "",
-	Debug: true,
+	//Debug: true,
 }
 
 func TestSdk_ProductDetail(t *testing.T) {
@@ -49,7 +49,7 @@ func TestSdk_CategoryList(t *testing.T) {
 	sdk := NewSdk(cfg)
 
 	res, err := sdk.CategoryList()
-	log.Printf("%d %s %+v", res.List[0].CategoryId, res.List[0].CategoryName, err)
+	log.Printf("%+v %+v", res.List[2], err)
 }
 
 func TestSdk_SearchCategory(t *testing.T) {

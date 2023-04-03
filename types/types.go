@@ -131,7 +131,7 @@ type CategoryListResp struct {
 				Link         struct {
 					LinkType     int         `json:"linkType"`
 					LinkVal      interface{} `json:"linkVal,omitempty"`
-					LinkValFixed []int       `json:"linkVal,omitempty"`
+					LinkValFixed []int       `json:"linkValFixed,omitempty"`
 					LinkText     string      `json:"linkText,omitempty"`
 					Desc         string      `json:"desc,omitempty"`
 				} `json:"link,omitempty"`
