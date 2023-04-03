@@ -13,20 +13,33 @@ import (
 	"time"
 )
 
-const accessToken = "D4163A6867FF99F42B321AF53E7E50081CAA8ADEA9207E4D5544E94E07F11C914C534414BE1577CAF8D006F32010160E5A093D6F186B274D"
+type clientConf struct {
+	AccessToken string
+	DeviceId    string
+	AppKey      string
+	MerchantId  string
+	UserId      string
+	AppVersion  string
+	Secret      string
+	AppId       string
+}
+
+// const accessToken = "D4163A6867FF99F42B321AF53E7E50081CAA8ADEA9207E4D5544E94E07F11C914C534414BE1577CAF8D006F32010160E5A093D6F186B274D"
 const baseUrl = "https://api.cdfmembers.com/sqbuyer/api/"
-const deviceId = "e0fb85cb42040fb385d5db1ea81dab1b"
-const appKey = "500024716"
-const merchantId = "500024716"
-const userId = "500116448"
-const appVersion = "6.7.302"
-const secret = "Y29tLnltYXRvdS50b255"
-const appId = "71"
+
+//const deviceId = "e0fb85cb42040fb385d5db1ea81dab1b"
+//const appKey = "500024716"
+//const merchantId = "500024716"
+//const userId = "500116448"
+//const appVersion = "6.7.302"
+//const secret = "Y29tLnltYXRvdS50b255"
+//const appId = "71"
 
 type SdkConf struct {
-	Proxy string
-	Debug bool
-	Log   bool
+	Proxy      string
+	Debug      bool
+	Log        bool
+	ClientConf clientConf
 }
 
 func NewSdk(cfg *SdkConf) *Sdk {
@@ -65,12 +78,12 @@ func NewSdk(cfg *SdkConf) *Sdk {
 	}
 	return &Sdk{
 		client: client,
-		debug:  cfg.Debug,
+		conf:   cfg,
 	}
 }
 
 type Sdk struct {
-	debug  bool
+	conf   *SdkConf
 	client *resty.Client
 }
 
@@ -83,7 +96,7 @@ func (s *Sdk) makeHeaders(version string, queryParams map[string]string) map[str
 	//"format=json&accesstoken=&userid=%s&network=wifi&client=mac&os=macOS%2012.6.0&machineName=MacBookPro18%2C2&
 	//requestid=b626fd6d-fa96-3995-4e80-9e3ae1d420d2&idfa=e0fb85cb42040fb385d5db1ea81dab1b&imei=e0fb85cb42040fb385d5db1ea81dab1b&
 	//language=zh_CN&yid=a9d5c58d-57c6-430c-a051-bcc641d8aac2&mchId=500024716&sid=500035150"
-	ymt = fmt.Sprintf(ymt, appId, userId, requestId, merchantId)
+	ymt = fmt.Sprintf(ymt, s.conf.ClientConf.AppId, s.conf.ClientConf.UserId, requestId, s.conf.ClientConf.MerchantId)
 
 	headers := map[string]string{
 		"referer":         "https://servicewechat.com/wx00bed543a3e9e5f7/225/page-frame.html",
@@ -92,10 +105,10 @@ func (s *Sdk) makeHeaders(version string, queryParams map[string]string) map[str
 		"accept-encoding": "gzip, deflate, br",
 		"accept-language": "zh-CN,zh;q=0.9",
 		"accept-version":  version,
-		"app-key":         appKey,
-		"app-version":     appVersion,
-		"cookieid":        deviceId,
-		"deviceid":        deviceId,
+		"app-key":         s.conf.ClientConf.AppKey,
+		"app-version":     s.conf.ClientConf.AppVersion,
+		"cookieid":        s.conf.ClientConf.DeviceId,
+		"deviceid":        s.conf.ClientConf.DeviceId,
 		"origin":          "https://m.cdfmembers.com",
 		"timestamp":       fmt.Sprintf("%d", time.Now().UnixMilli()),
 		"user-agent":      "Mozilla/5.0 (iPhone; CPU iPhone OS 13_2_3 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/13.0.3 Mobile/15E148 Safari/604.1",
@@ -106,15 +119,15 @@ func (s *Sdk) makeHeaders(version string, queryParams map[string]string) map[str
 		queryParams = map[string]string{}
 	}
 
-	queryParams["AccessToken"] = accessToken
-	queryParams["UserId"] = userId
-	queryParams["DeviceId"] = deviceId
+	queryParams["AccessToken"] = s.conf.ClientConf.AccessToken
+	queryParams["UserId"] = s.conf.ClientConf.UserId
+	queryParams["DeviceId"] = s.conf.ClientConf.DeviceId
 
-	queryParams["app-key"] = appKey
-	queryParams["app-version"] = appVersion
-	queryParams["accept-version"] = appVersion
+	queryParams["app-key"] = s.conf.ClientConf.AppKey
+	queryParams["app-version"] = s.conf.ClientConf.AppVersion
+	queryParams["accept-version"] = s.conf.ClientConf.AppVersion
 	queryParams["nonce"] = nonce
-	queryParams["deviceid"] = deviceId
+	queryParams["deviceid"] = s.conf.ClientConf.DeviceId
 
 	filterParams := map[string]string{}
 	var filterKeys []string
@@ -131,10 +144,10 @@ func (s *Sdk) makeHeaders(version string, queryParams map[string]string) map[str
 		signStr += k + filterParams[k]
 	}
 
-	sign := fmt.Sprintf("%x", md5.Sum([]byte(secret+signStr+secret)))
+	sign := fmt.Sprintf("%x", md5.Sum([]byte(s.conf.ClientConf.Secret+signStr+s.conf.ClientConf.Secret)))
 	headers["sign"] = sign
 
-	if s.debug {
+	if s.conf.Debug {
 		log.Printf("sign params:%+v", queryParams)
 		log.Printf("sign:%s", sign)
 	}

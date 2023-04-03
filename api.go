@@ -6,7 +6,7 @@ func (s *Sdk) ProductDetail(productId string) (*ProductDetailResp, error) {
 	req := map[string]string{
 		"productid":      productId,
 		"tradingspecial": "-1",
-		"shareMchId":     merchantId,
+		"shareMchId":     s.conf.ClientConf.MerchantId,
 	}
 
 	resp := &ProductDetailResp{}
@@ -94,7 +94,7 @@ func (s *Sdk) PromotionList(productId string) (*PromotionListResp, error) {
 
 func (s *Sdk) CategoryList() (*CategoryListResp, error) {
 	req := map[string]string{
-		"sellerId": merchantId,
+		"sellerId": s.conf.ClientConf.MerchantId,
 	}
 
 	resp := &CategoryListResp{}
