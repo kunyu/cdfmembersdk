@@ -2,6 +2,7 @@ package macau
 
 import (
 	"fmt"
+	"github.com/spf13/cast"
 	"gitlab.makingdreams101.cn/common/cdfmembersdk/types"
 )
 
@@ -107,6 +108,21 @@ func (s *Sdk) CategoryList() (*types.CategoryListResp, error) {
 	if resp.Status != 0 {
 		return nil, fmt.Errorf("fail:%s", resp.Msg)
 	}
+
+	for iLv1, lv1 := range resp.List {
+		for iLv2, lv2 := range lv1.List {
+			for iLv3, lv3 := range lv2.List {
+
+				switch lv3.Link.LinkType {
+				case 5: // brand: int
+					resp.List[iLv1].List[iLv2].List[iLv3].Link.LinkValFixed = []int{cast.ToInt(resp.List[iLv1].List[iLv2].List[iLv3].Link.LinkVal)}
+				case 6: // category: []int
+					resp.List[iLv1].List[iLv2].List[iLv3].Link.LinkValFixed = cast.ToIntSlice(resp.List[iLv1].List[iLv2].List[iLv3].Link.LinkVal)
+				}
+			}
+		}
+	}
+
 	return resp, err
 }
 
