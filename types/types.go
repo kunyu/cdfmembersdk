@@ -129,10 +129,10 @@ type CategoryListResp struct {
 				IsBrand      int    `json:"isBrand,omitempty"`
 				Pic          string `json:"pic,omitempty"`
 				Link         struct {
-					LinkType int         `json:"linkType"`
-					LinkVal  interface{} `json:"linkVal,omitempty"`
-					LinkText string      `json:"linkText,omitempty"`
-					Desc     string      `json:"desc,omitempty"`
+					LinkType int    `json:"linkType"`
+					LinkVal  []int  `json:"linkVal,omitempty"`
+					LinkText string `json:"linkText,omitempty"`
+					Desc     string `json:"desc,omitempty"`
 				} `json:"link,omitempty"`
 				Custom bool `json:"custom,omitempty"`
 			} `json:"list"`
