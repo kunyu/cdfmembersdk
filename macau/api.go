@@ -8,10 +8,10 @@ import (
 )
 
 func (s *Sdk) ProductDetail(productId string) (*types.ProductDetailResp, error) {
-	req := map[string]string{
+	req := map[string]interface{}{
 		"productid":      productId,
 		"tradingspecial": "-1",
-		"shareMchId":     s.conf.ClientConf.MerchantId,
+		//"shareMchId":     s.conf.ClientConf.MerchantId,
 	}
 
 	resp := &types.ProductDetailResp{}
@@ -25,7 +25,7 @@ func (s *Sdk) ProductDetail(productId string) (*types.ProductDetailResp, error) 
 }
 
 func (s *Sdk) ProductDesc(productId string) (*types.ProductDescResp, error) {
-	req := map[string]string{
+	req := map[string]interface{}{
 		"productid": productId,
 	}
 
@@ -40,7 +40,7 @@ func (s *Sdk) ProductDesc(productId string) (*types.ProductDescResp, error) {
 }
 
 func (s *Sdk) ProductExtra(productId string, brandId string) (*types.ProductExtraResp, error) {
-	req := map[string]string{
+	req := map[string]interface{}{
 		"productId": productId,
 		"brandId":   brandId,
 	}
@@ -57,7 +57,7 @@ func (s *Sdk) ProductExtra(productId string, brandId string) (*types.ProductExtr
 
 func (s *Sdk) PromotionInfo(promotionId string, page int) (*types.PromotionInfoResp, error) {
 	//https://m.cdfmembers.com/api/prod/shoppromotioninfo?pageIndex=1&promotionId=97090
-	req := map[string]string{
+	req := map[string]interface{}{
 		"promotionId": promotionId,
 		"pageIndex":   fmt.Sprintf("%d", page),
 	}
@@ -70,7 +70,7 @@ func (s *Sdk) PromotionInfo(promotionId string, page int) (*types.PromotionInfoR
 }
 
 func (s *Sdk) PromotionList(productId string) (*types.PromotionListResp, error) {
-	req := map[string]string{
+	req := map[string]interface{}{
 		"productId": productId,
 		"currency":  "CNY",
 		//"notDemotion": false,
@@ -98,7 +98,7 @@ func (s *Sdk) PromotionList(productId string) (*types.PromotionListResp, error) 
 }
 
 func (s *Sdk) CategoryList() (*types.CategoryListResp, error) {
-	req := map[string]string{
+	req := map[string]interface{}{
 		"sellerId": s.conf.ClientConf.MerchantId,
 	}
 
@@ -122,7 +122,6 @@ func (s *Sdk) CategoryList() (*types.CategoryListResp, error) {
 					resp.List[iLv1].List[iLv2].List[iLv3].Link.LinkValFixed = []int{cast.ToInt(resp.List[iLv1].List[iLv2].List[iLv3].Link.LinkVal)}
 					log.Printf("%+v", resp.List[iLv1].List[iLv2].List[iLv3].Link)
 				}
-
 			}
 		}
 	}
@@ -133,13 +132,10 @@ func (s *Sdk) CategoryList() (*types.CategoryListResp, error) {
 func (s *Sdk) SearchCategory(req types.SearchCategoryReq) (*types.SearchResp, error) {
 	resp := &types.SearchResp{}
 
-	reqParams := map[string]string{}
-	reqParams["pageIndex"] = fmt.Sprintf("%d", req.PageIndex)
-	reqParams["refreshProduct"] = "true"
-	reqParams["partId"] = req.PartId
-	reqParams["customFirstCategoryId"] = fmt.Sprintf("%d", req.CustomFirstCategoryId)
-	reqParams["customSecondCategoryId"] = fmt.Sprintf("%d", req.CustomSecondCategoryId)
-	reqParams["customThirdCategoryId"] = fmt.Sprintf("%d", req.CustomThirdCategoryId)
+	reqParams := map[string]interface{}{}
+	reqParams["pageIndex"] = 1
+	reqParams["thirdCategoryList"] = req.ThirdCategoryList
+	reqParams["sortType"] = 1
 
 	err := s.Post("/nodesearch/sqsearch", reqParams, resp, "1.0.0")
 

@@ -8,60 +8,86 @@ import (
 
 var cfg = &SdkConf{
 	//Proxy: "",
-	//Debug: true,
+	Debug: true,
 }
 
 func TestSdk_ProductDetail(t *testing.T) {
 	sdk := NewSdk(cfg)
 
-	res, err := sdk.ProductDetail("p15665721")
-	log.Printf("%+v %+v", res, err)
+	res, err := sdk.ProductDetail("p15671396")
+	if err != nil {
+		t.Error(err)
+	} else {
+		log.Printf("%+v", res)
+	}
 }
 
 func TestSdk_ProductDesc(t *testing.T) {
 	sdk := NewSdk(cfg)
 
 	res, err := sdk.ProductDesc("p15665721")
-	log.Printf("%+v %+v", res, err)
+	if err != nil {
+		t.Error(err)
+	} else {
+		log.Printf("%+v", res)
+	}
 }
 func TestSdk_ProductExtra(t *testing.T) {
 	sdk := NewSdk(cfg)
 
 	res, err := sdk.ProductExtra("p15665721", "10085")
-	log.Printf("%+v %+v", res, err)
+	if err != nil {
+		t.Error(err)
+	} else {
+		log.Printf("%+v", res)
+	}
 }
 
 func TestSdk_PromotionList(t *testing.T) {
 	sdk := NewSdk(cfg)
 
 	res, err := sdk.PromotionList("p15665721")
-	log.Printf("%+v %+v", res, err)
+	if err != nil {
+		t.Error(err)
+	} else {
+		log.Printf("%+v", res)
+	}
 }
 
 func TestSdk_PromotionInfo(t *testing.T) {
 	sdk := NewSdk(cfg)
 
 	res, err := sdk.PromotionInfo("97090", 1)
-	log.Printf("%+v %+v", res, err)
+	if err != nil {
+		t.Error(err)
+	} else {
+		log.Printf("%+v", res)
+	}
 }
 
 func TestSdk_CategoryList(t *testing.T) {
 	sdk := NewSdk(cfg)
 
 	res, err := sdk.CategoryList()
-	log.Printf("%+v %+v", res.List[2], err)
+	if err != nil {
+		t.Error(err)
+	} else {
+		log.Printf("%+v", res)
+	}
 }
 
 func TestSdk_SearchCategory(t *testing.T) {
 	sdk := NewSdk(cfg)
 
 	res, err := sdk.SearchCategory(types.SearchCategoryReq{
-		PageIndex:              1,
-		CustomFirstCategoryId:  4455,
-		CustomSecondCategoryId: 4456,
-		CustomThirdCategoryId:  4457,
-		PartId:                 "72091",
+		PageIndex:         1,
+		ThirdCategoryList: []int{2243},
 	})
 
-	log.Printf("%+v %+v", res, err)
+	if err != nil {
+		t.Error(err)
+	} else {
+		log.Printf("%+v", res)
+	}
+
 }

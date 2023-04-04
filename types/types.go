@@ -13,6 +13,9 @@ type SearchCategoryReq struct {
 	CustomThirdCategoryId  int    `json:"customThirdCategoryId"`
 	PartId                 string `json:"partId"`
 	ThirdCategoryList      []int  `json:"thirdCategoryList"`
+	SortType               int    `json:"sortType"`
+	SortMode               int    `json:"sortMode"`
+	Keyword                string `json:"keyword"`
 }
 
 type SearchResp struct {

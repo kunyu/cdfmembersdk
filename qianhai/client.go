@@ -137,7 +137,7 @@ func (s *Sdk) makeHeaders(version string, queryParams map[string]string) map[str
 	filterParams := map[string]string{}
 	var filterKeys []string
 	for k, v := range queryParams {
-		if v != "" {
+		if v != "" && v != "0" {
 			filterParams[k] = v
 			filterKeys = append(filterKeys, k)
 		}
