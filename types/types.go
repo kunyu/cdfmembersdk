@@ -228,7 +228,7 @@ type ProductDetailResp struct {
 		StockDesc            string      `json:"stockDesc"`
 		Price                float64     `json:"price"`
 		Type                 int         `json:"type"`
-		Original             int         `json:"original"`
+		Original             float64     `json:"original"`
 		PreSaleDesc          string      `json:"preSaleDesc"`
 		LimitedNumber        int         `json:"limitedNumber"`
 		DeliveryType         int         `json:"deliveryType"`
