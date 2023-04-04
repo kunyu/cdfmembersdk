@@ -88,9 +88,9 @@ type Sdk struct {
 func (s *Sdk) makeHeaders(version string, queryParams map[string]interface{}) map[string]string {
 	requestId, _ := uuid.NewUUID()
 
-	//nonce := fmt.Sprintf("%x", md5.Sum([]byte(time.Now().Format(time.RFC3339))))
+	nonce := fmt.Sprintf("%x", md5.Sum([]byte(time.Now().Format(time.RFC3339))))
 	ts := time.Now().UnixMilli()
-	nonce := "4CB0EA572D26CE2C016C5EA8F72D8F24"
+	//nonce := "4CB0EA572D26CE2C016C5EA8F72D8F24"
 	// sign = ed6dd0e4e9559cb260acaac2201a0628
 
 	ymt := "format=json&network=wifi&client=mac&os=iOS13.1&machineName=iPhoneProMax&requestid=%s&language=zh_CN&yid=9adb0d6a-797f-43b1-8646-22b0c28a8af8&mchId=%s"
