@@ -133,7 +133,7 @@ func (s *Sdk) SearchCategory(req types.SearchCategoryReq) (*types.SearchResp, er
 	resp := &types.SearchResp{}
 
 	reqParams := map[string]interface{}{}
-	reqParams["pageIndex"] = 1
+	reqParams["pageIndex"] = req.PageIndex
 	reqParams["thirdCategoryList"] = req.ThirdCategoryList
 	reqParams["sortType"] = 1
 
