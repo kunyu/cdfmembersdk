@@ -6,9 +6,6 @@ import (
 	"github.com/go-resty/resty/v2"
 	"github.com/google/uuid"
 	"github.com/spf13/cast"
-	"log"
-	"reflect"
-	"sort"
 	"time"
 )
 
@@ -113,60 +110,57 @@ func (s *Sdk) makeHeaders(version string, queryParams map[string]interface{}) ma
 		"lang":            "zh_CN",
 	}
 
-	if queryParams == nil {
-		queryParams = map[string]interface{}{}
-	}
+	//if queryParams == nil {
+	//	queryParams = map[string]interface{}{}
+	//}
 
-	allParams := map[string]string{}
-	for k, v := range queryParams {
-		re := reflect.TypeOf(v)
-		switch re.Kind() {
-		case reflect.Slice:
-			fallthrough
-		case reflect.Array:
-			vv := reflect.ValueOf(v)
-			l := vv.Len()
-			for i := 0; i < l; i++ {
-				allParams[fmt.Sprintf("%s[%d]", k, i)] = cast.ToString(vv.Index(i).Interface())
-			}
-		default:
-			allParams[k] = cast.ToString(v)
-		}
-	}
+	//allParams := map[string]string{}
+	//for k, v := range queryParams {
+	//	re := reflect.TypeOf(v)
+	//	switch re.Kind() {
+	//	case reflect.Slice:
+	//		fallthrough
+	//	case reflect.Array:
+	//		vv := reflect.ValueOf(v)
+	//		l := vv.Len()
+	//		for i := 0; i < l; i++ {
+	//			allParams[fmt.Sprintf("%s[%d]", k, i)] = cast.ToString(vv.Index(i).Interface())
+	//		}
+	//	default:
+	//		allParams[k] = cast.ToString(v)
+	//	}
+	//}
 
-	//allParams["AccessToken"] = ""
-	//allParams["UserId"] = ""
-	//allParams["Token"] = ""
-	allParams["DeviceId"] = s.conf.ClientConf.DeviceId
+	//allParams["DeviceId"] = s.conf.ClientConf.DeviceId
+	//
+	//allParams["app-key"] = s.conf.ClientConf.AppKey
+	//allParams["app-version"] = s.conf.ClientConf.AppVersion
+	//allParams["accept-version"] = version
+	//allParams["nonce"] = nonce
+	//allParams["deviceid"] = s.conf.ClientConf.DeviceId
 
-	allParams["app-key"] = s.conf.ClientConf.AppKey
-	allParams["app-version"] = s.conf.ClientConf.AppVersion
-	allParams["accept-version"] = version
-	allParams["nonce"] = nonce
-	allParams["deviceid"] = s.conf.ClientConf.DeviceId
-
-	filterParams := map[string]string{}
-	var filterKeys []string
-
-	for k, v := range allParams {
-		if v != "" && v != "0" {
-			filterParams[k] = v
-			filterKeys = append(filterKeys, k)
-		}
-	}
-	sort.Strings(filterKeys)
-	signStr := ""
-	for _, k := range filterKeys {
-		signStr += k + filterParams[k]
-	}
-
-	sign := fmt.Sprintf("%x", md5.Sum([]byte(s.conf.ClientConf.Secret+signStr+s.conf.ClientConf.Secret)))
-	headers["sign"] = sign
-
-	if s.conf.Debug {
-		log.Printf("signStr: %s%s%s", s.conf.ClientConf.Secret, signStr, s.conf.ClientConf.Secret)
-		log.Printf("sign:%s", sign)
-	}
+	//filterParams := map[string]string{}
+	//var filterKeys []string
+	//
+	//for k, v := range allParams {
+	//	if v != "" && v != "0" {
+	//		filterParams[k] = v
+	//		filterKeys = append(filterKeys, k)
+	//	}
+	//}
+	//sort.Strings(filterKeys)
+	//signStr := ""
+	//for _, k := range filterKeys {
+	//	signStr += k + filterParams[k]
+	//}
+	//
+	//sign := fmt.Sprintf("%x", md5.Sum([]byte(s.conf.ClientConf.Secret+signStr+s.conf.ClientConf.Secret)))
+	//headers["sign"] = sign
+	//
+	//if s.conf.Debug {
+	//	log.Printf("signStr: %s%s%s", s.conf.ClientConf.Secret, signStr, s.conf.ClientConf.Secret)
+	//	log.Printf("sign:%s", sign)
+	//}
 	//log.Printf("%+v", headers)
 
 	return headers

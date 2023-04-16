@@ -7,6 +7,54 @@ import (
 	"log"
 )
 
+func (s *Sdk) ProductDetail(productId string) (*types.ProductDetailResp, error) {
+	req := map[string]interface{}{
+		"productid":      productId,
+		"tradingspecial": "-1",
+		"shareMchId":     s.conf.ClientConf.MerchantId,
+	}
+
+	resp := &types.ProductDetailResp{}
+
+	err := s.Get("/prod/sqdetail", req, resp, "1.0.0")
+
+	if resp.Status != 0 {
+		return nil, fmt.Errorf("fail:%s", resp.Msg)
+	}
+	return resp, err
+}
+
+func (s *Sdk) ProductDesc(productId string) (*types.ProductDescResp, error) {
+	req := map[string]interface{}{
+		"productid": productId,
+	}
+
+	resp := &types.ProductDescResp{}
+
+	err := s.Get("/prod/sqproductdescextra", req, resp, "1.0.0")
+
+	if resp.Status != 0 {
+		return nil, fmt.Errorf("fail:%s", resp.Msg)
+	}
+	return resp, err
+}
+
+func (s *Sdk) ProductExtra(productId string, brandId string) (*types.ProductExtraResp, error) {
+	req := map[string]interface{}{
+		"productId": productId,
+		"brandId":   brandId,
+	}
+
+	resp := &types.ProductExtraResp{}
+
+	err := s.Get("/prodextra/sqextrainfo", req, resp, "1.0.0")
+
+	if resp.Status != 0 {
+		return nil, fmt.Errorf("fail:%s", resp.Msg)
+	}
+	return resp, err
+}
+
 func (s *Sdk) CategoryList() (*types.CategoryListResp, error) {
 	req := map[string]interface{}{
 		"sellerId": s.conf.ClientConf.MerchantId,
