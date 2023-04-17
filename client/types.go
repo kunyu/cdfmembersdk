@@ -1,4 +1,4 @@
-package types
+package client
 
 type baseResp struct {
 	Status int    `json:"status"`

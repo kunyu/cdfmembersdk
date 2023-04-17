@@ -1,12 +1,12 @@
 package macau
 
 import (
-	"gitlab.makingdreams101.cn/common/cdfmembersdk/types"
+	"gitlab.makingdreams101.cn/common/cdfmembersdk/client"
 	"log"
 	"testing"
 )
 
-var cfg = &SdkConf{
+var cfg = &client.BaseSdkConf{
 	//Proxy: "",
 	Debug: true,
 }
@@ -79,7 +79,7 @@ func TestSdk_CategoryList(t *testing.T) {
 func TestSdk_SearchCategory(t *testing.T) {
 	sdk := NewSdk(cfg)
 
-	res, err := sdk.SearchCategory(types.SearchCategoryReq{
+	res, err := sdk.SearchCategory(client.SearchCategoryReq{
 		PageIndex:         1,
 		ThirdCategoryList: []int{2243},
 	})
@@ -89,5 +89,4 @@ func TestSdk_SearchCategory(t *testing.T) {
 	} else {
 		log.Printf("%+v", res)
 	}
-
 }
