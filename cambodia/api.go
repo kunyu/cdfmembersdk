@@ -97,7 +97,9 @@ func (s *Sdk) SearchCategory(req client.SearchCategoryReq) (*client.SearchResp, 
 	reqParams["customFirstCategoryId"] = fmt.Sprintf("%d", req.CustomFirstCategoryId)
 	reqParams["customSecondCategoryId"] = fmt.Sprintf("%d", req.CustomSecondCategoryId)
 	reqParams["customThirdCategoryId"] = fmt.Sprintf("%d", req.CustomThirdCategoryId)
-
+	if len(req.BrandList) > 0 {
+		reqParams["brandList"] = req.BrandList
+	}
 	err := s.Post("/nodesearch/sqsearch", reqParams, resp, "1.0.0")
 
 	if resp.Status != 0 {

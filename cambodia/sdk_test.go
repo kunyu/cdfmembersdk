@@ -98,3 +98,21 @@ func TestSdk_SearchCategory(t *testing.T) {
 	}
 
 }
+
+func TestSdk_SearchBrand(t *testing.T) {
+	sdk := NewSdk(cfg)
+
+	res, err := sdk.SearchCategory(client.SearchCategoryReq{
+		PageIndex: 1,
+		BrandList: []int{31421},
+	})
+
+	if err != nil {
+		t.Error(err)
+	} else {
+		for _, li := range res.List {
+			log.Println(li.Id, li.Name)
+		}
+	}
+
+}

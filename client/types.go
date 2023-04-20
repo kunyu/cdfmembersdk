@@ -16,6 +16,7 @@ type SearchCategoryReq struct {
 	SortType               int    `json:"sortType"`
 	SortMode               int    `json:"sortMode"`
 	Keyword                string `json:"keyword"`
+	BrandList              []int  `json:"brandList"`
 }
 
 type SearchResp struct {
