@@ -311,7 +311,7 @@ type ProductDetailResp struct {
 		VipActivityId                  int           `json:"vipActivityId"`
 		EffectActivityId               int           `json:"effectActivityId"`
 		Original                       []float64     `json:"original"`
-		Interval                       []int         `json:"interval"`
+		Interval                       []float64     `json:"interval"`
 		SubsidyPrice                   []float64     `json:"subsidyPrice"`
 		VipPrice                       []float64     `json:"vipPrice"`
 		Type                           int           `json:"type"`
