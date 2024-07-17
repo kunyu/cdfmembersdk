@@ -92,8 +92,18 @@ func (s *Sdk) SearchCategory(req client.SearchCategoryReq) (*client.SearchResp, 
 
 	reqParams := map[string]interface{}{}
 	reqParams["pageIndex"] = req.PageIndex
-	reqParams["thirdCategoryList"] = req.ThirdCategoryList
 	reqParams["sortType"] = 1
+	reqParams["partId"] = req.PartId
+	if req.SortMode > 0 {
+		reqParams["sortMode"] = req.SortMode
+	}
+	if req.Keyword != "" {
+		reqParams["keyword"] = req.Keyword
+	}
+
+	reqParams["customFirstCategoryId"] = req.CustomFirstCategoryId
+	reqParams["customSecondCategoryId"] = req.CustomSecondCategoryId
+	reqParams["customThirdCategoryId"] = req.CustomThirdCategoryId
 
 	err := s.Post("/nodesearch/sqsearch", reqParams, resp, "1.0.0")
 

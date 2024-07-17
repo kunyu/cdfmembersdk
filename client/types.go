@@ -12,11 +12,11 @@ type SearchCategoryReq struct {
 	CustomSecondCategoryId int    `json:"customSecondCategoryId"`
 	CustomThirdCategoryId  int    `json:"customThirdCategoryId"`
 	PartId                 string `json:"partId"`
-	ThirdCategoryList      []int  `json:"thirdCategoryList"`
-	SortType               int    `json:"sortType"`
-	SortMode               int    `json:"sortMode"`
-	Keyword                string `json:"keyword"`
-	BrandList              []int  `json:"brandList"`
+	//ThirdCategoryList      []int  `json:"thirdCategoryList"`
+	SortType  int    `json:"sortType"`
+	SortMode  int    `json:"sortMode"`
+	Keyword   string `json:"keyword"`
+	BrandList []int  `json:"brandList"`
 }
 
 type SearchResp struct {

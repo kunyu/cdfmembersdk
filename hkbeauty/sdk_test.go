@@ -104,8 +104,12 @@ func TestSdk_SearchCategory(t *testing.T) {
 	sdk := NewSdk(cfg)
 
 	res, err := sdk.SearchCategory(client.SearchCategoryReq{
-		PageIndex:         1,
-		ThirdCategoryList: []int{2243},
+		PageIndex:              1,
+		SortType:               1,
+		CustomFirstCategoryId:  6230,
+		CustomSecondCategoryId: 6231,
+		CustomThirdCategoryId:  6243,
+		PartId:                 "164423",
 	})
 
 	if err != nil {
