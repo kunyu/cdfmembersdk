@@ -10,6 +10,8 @@ func (s *Sdk) ProductDetail(productId string) (*client.ProductDetailResp, error)
 		"productid":      productId,
 		"tradingspecial": "-1",
 		"shareMchId":     s.Conf.ClientConf.MerchantId,
+		"AccessToken":    s.Conf.ClientConf.AccessToken,
+		"UserId":         s.Conf.ClientConf.UserId,
 	}
 
 	resp := &client.ProductDetailResp{}
@@ -122,6 +124,19 @@ func (s *Sdk) SearchCategory(req client.SearchCategoryReq) (*client.SearchResp, 
 	reqParams["customThirdCategoryId"] = fmt.Sprintf("%d", req.CustomThirdCategoryId)
 
 	err := s.Post("/nodesearch/sqsearch", reqParams, resp, "1.0.0")
+
+	if resp.Status != 0 {
+		return nil, fmt.Errorf("fail:%s", resp.Msg)
+	}
+	return resp, err
+}
+
+func (s *Sdk) GetPriceLow(req *client.GetPriceLowReq) (*client.GetPriceLowResp, error) {
+	resp := &client.GetPriceLowResp{}
+
+	err := s.Post("/prodpromo/getCatalogFuturePrice", map[string]interface{}{
+		"futurePriceReqJson": req.FuturePriceReqJson,
+	}, resp, "1.0.0")
 
 	if resp.Status != 0 {
 		return nil, fmt.Errorf("fail:%s", resp.Msg)

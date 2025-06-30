@@ -16,7 +16,7 @@ func NewSdk(cfg *client.BaseSdkConf) *Sdk {
 		AppKey:      "500024716",
 		MerchantId:  "500024716",
 		UserId:      "500116448",
-		AppVersion:  "6.7.302",
+		AppVersion:  "6.8.630",
 		Secret:      "Y29tLnltYXRvdS50b255",
 		AppId:       "71",
 	}

@@ -104,6 +104,8 @@ func (s *BaseSdk) makeHeaders(version string, queryParams map[string]interface{}
 	ymt := "format=json&network=wifi&client=mac&os=iOS13.1&machineName=iPhoneProMax&requestid=%s&language=zh_CN&yid=9adb0d6a-797f-43b1-8646-22b0c28a8af8&mchId=%s"
 	//"format=json&accesstoken=&userid=%s&network=wifi&client=mac&os=macOS%2012.6.0&machineName=MacBookPro18%2C2&
 	ymt = fmt.Sprintf(ymt, requestId, s.Conf.ClientConf.MerchantId)
+	ymt = "format=json&accesstoken=%s&userid=%s&network=wifi&client=mac&os=MacOS2015.5.0&machineName=MacBookPro18C3&requestid=%s&idfa=333cd50dcffe7a83972fa886b49c625b&imei=333cd50dcffe7a83972fa886b49c625b&language=zh_CN&yid=cb22b6da-6978-4869-8b86-0b4da038a709&mchId=%s&sid=619302384"
+	ymt = fmt.Sprintf(ymt, s.Conf.ClientConf.AccessToken, s.Conf.ClientConf.UserId, requestId, s.Conf.ClientConf.MerchantId)
 
 	headers := map[string]string{
 		"referer":         "https://servicewechat.com/wx5bbe304d120bc668/128/page-frame.html",

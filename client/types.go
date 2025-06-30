@@ -206,6 +206,7 @@ type ProductDetailResp struct {
 	Skus []struct {
 		SubsidyPrice         float64     `json:"subsidyPrice"`
 		VipPrice             float64     `json:"vipPrice"`
+		FuturePriceReqJson   string      `json:"futurePriceReqJson"`
 		SkuId                string      `json:"skuId"`
 		StockStatus          int         `json:"stockStatus"`
 		EffectivePeriod      interface{} `json:"effectivePeriod"`
@@ -604,4 +605,25 @@ type PromotionListResp struct {
 		SpendBackCouponsList       []string      `json:"spendBackCouponsList"`
 	} `json:"data"`
 	Success bool `json:"success"`
+}
+
+type GetPriceLowReq struct {
+	FuturePriceReqJson string `json:"futurePriceReqJson"`
+}
+
+type GetPriceLowResp struct {
+	baseResp
+	Data struct {
+		Price                     float64       `json:"price"`
+		FuturePrice               float64       `json:"futurePrice"`
+		BestPurchaseNum           int           `json:"bestPurchaseNum"`
+		Currency                  string        `json:"currency"`
+		Symbol                    string        `json:"symbol"`
+		UnReceivedCouponBatchList []interface{} `json:"unReceivedCouponBatchList"`
+		PromotionList             []struct {
+			Name   string `json:"name"`
+			Amount int    `json:"amount"`
+			Rule   string `json:"rule"`
+		} `json:"promotionList"`
+	} `json:"data"`
 }
