@@ -579,6 +579,21 @@ type PromotionListResp struct {
 			RuleDesc  string `json:"ruleDesc"`
 			State     int    `json:"state"`
 		} `json:"saleActivity"`
+		PlatformSaleActivity []struct {
+			Id                   int    `json:"id"`
+			Tag                  int    `json:"tag"`
+			Title                string `json:"title"`
+			IsExplain            bool   `json:"isExplain"`
+			BeginTime            int64  `json:"beginTime"`
+			EndTime              int64  `json:"endTime"`
+			RuleDesc             string `json:"ruleDesc"`
+			State                int    `json:"state"`
+			AddPlatformPromotion bool   `json:"addPlatformPromotion"`
+			BuyerTitle           string `json:"buyerTitle"`
+			Upcoming             bool   `json:"upcoming"`
+			PromotionTimeDesc    string `json:"promotionTimeDesc"`
+		} `json:"platformSaleActivity"`
+
 		ProductFreeFreighList      []interface{} `json:"productFreeFreighList"`
 		PartnerInfo                interface{}   `json:"partnerInfo"`
 		EnvType                    int           `json:"envType"`

@@ -34,7 +34,7 @@ func TestSdk_ProductExtra(t *testing.T) {
 func TestSdk_PromotionList(t *testing.T) {
 	sdk := NewSdk(cfg)
 
-	res, err := sdk.PromotionList("p15631528")
+	res, err := sdk.PromotionList("p15878357")
 	log.Printf("%+v %+v", res, err)
 }
 
