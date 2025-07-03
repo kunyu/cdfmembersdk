@@ -397,15 +397,20 @@ type ProductDetailResp struct {
 type ProductDescResp struct {
 	baseResp
 	ModuleList []struct {
-		Title            string      `json:"title"`
-		SubTitle         interface{} `json:"subTitle"`
-		ModuleType       int         `json:"moduleType"`
-		Text             string      `json:"text"`
-		PicList          []string    `json:"picList"`
-		PropertyList     interface{} `json:"propertyList"`
-		MixedContentList interface{} `json:"mixedContentList"`
+		Title            string         `json:"title"`
+		SubTitle         interface{}    `json:"subTitle"`
+		ModuleType       int            `json:"moduleType"`
+		Text             string         `json:"text"`
+		PicList          []string       `json:"picList"`
+		PropertyList     []PropertyInfo `json:"propertyList"`
+		MixedContentList interface{}    `json:"mixedContentList"`
 	} `json:"moduleList"`
 	Src string `json:"____src"`
+}
+
+type PropertyInfo struct {
+	Key   string `json:"key"`
+	Value string `json:"value"`
 }
 
 type ProductExtraResp struct {
